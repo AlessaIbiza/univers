@@ -326,7 +326,7 @@ button{font-family:inherit}
  <a class="hint" href="https://vivant.gardiendelaterre.com/forms/messages-alessa?tagIds=0fb895bc-01b5-4149-8208-e85d2d5f8f38" target="_blank" rel="noopener">Le formulaire ne s'affiche pas ? Ouvre-le ici</a></div></div>
 <div class="mosaic" id="mosaic" hidden><div class="mhead"><p class="gc">Tous mes mondes</p><button class="mclose" id="mosClose" type="button" aria-label="Fermer">×</button></div><div id="mosGrid"></div></div>
 <audio id="teaser" preload="none"></audio>
-<audio id="aVoice" src="s/voix-entree.mp3" preload="auto"></audio><audio id="aAmb" src="s/amb.mp3" loop preload="auto"></audio><audio id="aDoor" src="s/door.mp3" preload="auto"></audio><audio id="aPick" src="s/pick.mp3" preload="auto"></audio><audio id="aRew" src="s/reward.mp3" preload="auto"></audio>
+<audio id="aVoice" src="s/voix-entree.mp3?v=2" preload="auto"></audio><audio id="aAmb" src="s/amb.mp3" loop preload="auto"></audio><audio id="aDoor" src="s/door.mp3" preload="auto"></audio><audio id="aPick" src="s/pick.mp3" preload="auto"></audio><audio id="aRew" src="s/reward.mp3" preload="auto"></audio>
 
 <script>
 {
@@ -437,7 +437,7 @@ function flyTunnel(dur,done){if(!TN){done();return}const T=TN,t0=performance.now
   T.r.render(T.sc,T.cam);if(k<1)requestAnimationFrame(f)})(t0)}
 buildTunnel();
 $("enter").onclick=()=>{audioStart();sDoor();const w=$("world");$("s1").classList.remove("on");
- try{const vo=$("aVoice");if(!muted)vo.play().then(()=>{amb.volume=.35;vo.onended=()=>{amb.volume=.8}}).catch(()=>{})}catch(_){}
+ try{const vo=$("aVoice");if(!muted)vo.volume=1;vo.play().then(()=>{amb.volume=.2;vo.onended=()=>{amb.volume=.6}}).catch(()=>{})}catch(_){}
  const arrive=()=>{w.classList.remove("pre");w.classList.add("in","arrived","emerge");if(!reduce)sand();
   setTimeout(()=>{w.classList.remove("emerge");intro()},reduce?0:2400)};
  if(reduce||!TN){arrive();return}
