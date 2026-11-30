@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entre deux mondes · Alessa</title>
+<meta name="theme-color" content="#1a0d26">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alessa">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: une voix douce qui t'accueille dans un espace sacré, jamais une boutique
+   IDEA: entrer dans le livre d'Alessa : une sphère entre deux mondes où flottent tous ses univers
+   PICTURE: son visuel (casque, livre ouvert, mondes dans la fumée), animé, puis les univers en bulles autour de soi
+   COLOUR and TYPE: nuit violette #07060a/#1a1024, or #e9c98f, feu #f08a3c ; GrandCentral + Jost
+   LAYOUT: une scène à la fois, plein écran, texte centré sur un voile sombre lisible */
+@font-face{font-family:"GC";src:url(gc.woff) format("woff");font-display:swap}
+:root{color-scheme:dark;--night:#07060a;--plum:#1a1024;--fg:#f6eee2;--muted:#c9bba8;--gold:#e9c98f;--gold2:#c79a52;--fire:#f08a3c;--line:rgba(233,201,143,.3)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--fg);font:300 17px/1.6 "Jost",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.gc{font-family:"GC","Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,6vw,38px);color:var(--gold);text-shadow:0 0 16px #07060a,0 0 30px #07060a}
+p{margin:0}
+button{font-family:inherit}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.scene{position:fixed;inset:0;display:none;overflow-y:auto;z-index:2}
+.scene.on{display:block;animation:fade 1s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.center{min-height:100%;max-width:620px;margin:0 auto;padding:32px 20px 48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+.btn{font:500 17px "Jost",sans-serif;color:#1a0f05;background:linear-gradient(135deg,#f6dca4,var(--gold) 45%,var(--fire));border:0;border-radius:999px;padding:15px 30px;min-height:52px;cursor:pointer;box-shadow:0 0 30px rgba(240,138,60,.4);text-decoration:none;display:inline-block}
+.ghost{font:400 15px "Jost",sans-serif;color:var(--gold);background:rgba(7,6,10,.4);border:1px solid var(--line);border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:focus-visible,.ghost:focus-visible,.chip:focus-visible,#mute:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* 0. le logo */
+#s1 .top{position:absolute;top:max(7dvh,env(safe-area-inset-top));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;pointer-events:none}
+#s1 .top .logo-sub{font-size:11px}#s1 .top .logo-line{width:min(200px,50vw)}
+.dust .logo,.dust .logo-line,.dust .logo-sub{animation:powder 3.2s cubic-bezier(.2,.7,.2,1) both}
+.dust .logo-line{animation-delay:.5s}.dust .logo-sub{animation-delay:.9s}
+@keyframes powder{0%{opacity:0;filter:blur(14px) brightness(2.2);letter-spacing:.9em;transform:scale(1.12)}55%{opacity:.85;filter:blur(3px) brightness(1.5)}100%{opacity:1;filter:none;transform:none}}
+.speck{position:absolute;width:3px;height:3px;border-radius:50%;background:#f3d9a4;box-shadow:0 0 6px #e9c98f;pointer-events:none;animation:speck var(--d) cubic-bezier(.3,.6,.2,1) var(--w) both}
+@keyframes speck{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.6)}30%{opacity:1}100%{opacity:0;transform:translate(0,0) scale(.3)}}
+#s1 .inv{animation:rise 2s 1.6s ease both}
+.logo{margin:0;animation:rise 2.4s ease both;filter:drop-shadow(0 0 18px rgba(233,201,143,.35))}
+.logo-sub{font-size:14px;letter-spacing:.3em;color:var(--gold2);animation:rise 2.4s .6s ease both}
+.logo-line{width:min(320px,70vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:rise 2.4s .3s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* 1. le visuel */
+#s1 .center{justify-content:flex-end;padding-bottom:max(48px,8vh)}
+#s1 .inv{text-shadow:0 0 14px #07060a,0 0 28px #07060a;padding:8px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.world .smoke{opacity:.3}
+.art{position:relative;width:min(560px,100%);margin:0 auto;transform-origin:50% 92%;animation:breathe 9s ease-in-out infinite}
+.art img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 52%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 75% 75% at 50% 52%,#000 55%,transparent 100%)}
+.art .halo{position:absolute;left:50%;top:38%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(246,195,94,.35),transparent 65%);animation:pulse 4s ease-in-out infinite;mix-blend-mode:screen}
+.art .booklight{position:absolute;left:50%;top:92%;width:60%;aspect-ratio:2;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,236,190,.45),transparent 70%);animation:pulse 5s 1s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.art.dive{animation:dive 1.8s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes dive{to{transform:scale(5);opacity:0;filter:blur(6px)}}
+.ring{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;
+ background:conic-gradient(from 0deg,transparent,rgba(255,236,190,.95),transparent 30%,rgba(240,138,60,.9),transparent 60%,rgba(233,201,143,.95),transparent);
+ -webkit-mask:radial-gradient(circle,transparent 58%,#000 60%,#000 70%,transparent 72%);mask:radial-gradient(circle,transparent 58%,#000 60%,#000 70%,transparent 72%)}
+
+@keyframes ring{0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(7) rotate(320deg)}}
+.flash{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 70%,#fff8e6 0%,#f6c35e 30%,rgba(240,138,60,.6) 55%,transparent 80%)}
+.flash.go{animation:flash 1.6s ease forwards}
+@keyframes flash{0%{opacity:0}45%{opacity:1}100%{opacity:0}}
+.rays{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(233,201,143,.07) 0 4deg,transparent 4deg 18deg);-webkit-mask:radial-gradient(circle,#000 0%,transparent 55%);mask:radial-gradient(circle,#000 0%,transparent 55%);animation:spin 90s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.bub .bi{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;transform:scale(0);animation:pop .9s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--pd)}
+@keyframes pop{to{transform:scale(1)}}
+.invite{font-family:"GC",Georgia,serif;font-size:clamp(22px,5vw,30px);color:var(--fg)}
+.hint{font-size:13px;color:var(--muted)}
+/* le monde entre deux mondes */
+.world{position:fixed;inset:0;z-index:1;display:block;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#2a1638 0%,#120a1a 55%,#07060a 100%)}
+.world.on{animation:fade 1.4s ease both}
+.world.off{display:none}
+.world .bgfill{position:absolute;inset:-8%;background:url(scene.jpg) center/cover;filter:blur(28px) brightness(.5) saturate(1.2)}
+.world .bgimg{position:absolute;inset:0;background:url(scene.jpg) 50% 45%/cover no-repeat;transform-origin:50% 80%;animation:breathe 14s ease-in-out infinite;transition:filter 1.6s}
+@media (orientation:portrait){.world .bgimg{inset:auto;left:-25vw;width:150vw;height:111.4vw;top:calc(44% - 55.7vw);background-size:100% 100%;-webkit-mask-image:linear-gradient(transparent 0,#000 18%,#000 78%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 18%,#000 78%,transparent 100%)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.world.in .bgimg,.world.in .bgfill{filter:brightness(.6) saturate(1.2)}
+.world.in .bgfill{filter:blur(28px) brightness(.35)}
+.world.dim .bgimg{filter:brightness(.38) saturate(1.2)}
+.world.dive .bgimg{animation:divebg 1.4s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes divebg{to{transform:scale(2.6);filter:brightness(1.7) blur(4px)}}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(7,6,10,.55) 75%,rgba(7,6,10,.95) 100%)}
+.bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,232,180,.55),rgba(233,201,143,.15) 45%,transparent 70%);filter:blur(1px);animation:bok var(--d) linear infinite;animation-delay:var(--dl);opacity:0}
+@keyframes bok{0%{transform:translate(0,0);opacity:0}15%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate(var(--x),-110vh);opacity:0}}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff6dc;box-shadow:0 0 6px #fff6dc;animation:tw 3s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
+.shoot{position:absolute;width:140px;height:2px;background:linear-gradient(90deg,rgba(255,246,220,0),#fff6dc);border-radius:2px;transform:rotate(-24deg);animation:shoot 1.3s ease-out forwards;filter:drop-shadow(0 0 6px #f6c35e)}
+@keyframes shoot{from{opacity:1;translate:0 0}to{opacity:0;translate:-420px 190px}}
+.world:not(.in) .bubbles,.world:not(.in) .rays{opacity:0}
+.world .ring{left:50%;top:72%;width:30vmin}
+.world.dive .ring{animation:ring 1.5s ease-in forwards}
+.smoke{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.35;filter:blur(40px);mix-blend-mode:screen}
+.smoke.a{background:radial-gradient(circle,#7a3fa0,transparent 60%);left:-20vmax;top:-10vmax;animation:drift 26s ease-in-out infinite alternate}
+.smoke.b{background:radial-gradient(circle,#c79a52,transparent 60%);right:-25vmax;bottom:-20vmax;animation:drift 32s ease-in-out infinite alternate-reverse}
+.smoke.c{background:radial-gradient(circle,#2f5a8a,transparent 60%);right:-10vmax;top:-25vmax;animation:drift 38s ease-in-out infinite alternate;opacity:.25}
+@keyframes drift{to{transform:translate(12vmax,8vmax) scale(1.15)}}
+.bubbles{position:absolute;inset:0;transition:opacity 1s}
+.world.dim .bubbles{opacity:.28}
+.bub{position:absolute;width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(233,201,143,.6);box-shadow:0 0 24px rgba(233,201,143,.35),inset 0 0 18px rgba(0,0,0,.6);animation:float var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
+.bub img{width:100%;height:100%;object-fit:cover;opacity:.92}
+@keyframes float{from{transform:translate(0,0)}to{transform:translate(var(--x),var(--y))}}
+.veil{padding:8px 6px;text-shadow:0 0 14px #07060a,0 0 28px #07060a,0 2px 4px #07060a}
+.soul{display:flex;flex-direction:column;gap:14px;max-width:34ch}
+.soul p{font-size:18px}
+.soul .gc{font-size:clamp(24px,5.5vw,32px);color:var(--gold)}
+/* questions */
+.dots{display:flex;gap:8px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.ask{font-size:15px;color:var(--fire);font-weight:500;text-shadow:0 0 12px #07060a}
+.chips{display:flex;flex-direction:column;gap:10px;width:100%;max-width:460px}
+.chip{font:400 17px "Jost",sans-serif;color:var(--fg);background:rgba(7,6,10,.35);border:1px solid var(--line);border-radius:999px;text-shadow:0 0 10px #07060a;padding:14px 18px;min-height:52px;cursor:pointer;text-align:left;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s,border-color .25s,box-shadow .25s}
+.chip:hover{border-color:var(--gold)}
+.chip.sel{background:rgba(233,201,143,.2);border-color:var(--gold);box-shadow:0 0 22px rgba(233,201,143,.35)}
+/* résultat */
+.res{gap:18px}
+.msg{font-family:"GC",Georgia,serif;font-size:clamp(24px,5.5vw,32px);line-height:1.3;max-width:24ch}
+.card{width:100%;max-width:460px;border:1px solid var(--line);border-radius:20px;padding:16px 20px;background:rgba(20,12,28,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card b.lab{display:block;font-weight:500;color:var(--fire);font-size:14px;margin-bottom:6px}
+.card .gc{font-size:22px;color:var(--gold)}
+.ritual{display:flex;flex-direction:column;gap:8px;text-align:left}
+.ritual label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-top:1px solid rgba(233,201,143,.15);cursor:pointer}
+.ritual label:first-of-type{border-top:0}
+.ritual input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--gold);border-radius:7px;margin:1px 0 0;display:grid;place-items:center;cursor:pointer}
+.ritual input:checked{background:var(--gold)}
+.ritual input:checked::after{content:"✓";color:#1a0f05;font-weight:700;font-size:14px}
+.ritual label.done span{text-decoration:line-through;opacity:.55}
+.reward{font-family:"GC",Georgia,serif;font-size:22px;color:var(--gold);min-height:1.3em;max-width:26ch}
+.portal{width:100%;max-width:460px;border:1px solid var(--gold2);border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#1d1226,#0c0811);transition:box-shadow 1s}
+.portal.lit{box-shadow:0 0 50px rgba(240,138,60,.5)}
+.portal img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.portal .in{padding:18px 20px 24px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.kind{font-size:13px;color:var(--fire);font-weight:500}
+.portal h2{font-size:32px}
+.hook{font-family:"GC",Georgia,serif;font-size:20px;color:var(--fg)}
+.player{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);border-radius:16px;padding:10px 12px;text-align:left}
+.play{flex:none;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#f6dca4,var(--fire));color:#1a0f05;font-size:18px}
+.player .bar{height:4px;background:rgba(233,201,143,.2);border-radius:4px;margin-top:6px;overflow:hidden}
+.player .bar i{display:block;height:100%;width:0;background:var(--gold)}
+.offer{width:100%;border:1px dashed var(--gold);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.code{font:500 22px "Jost",sans-serif;letter-spacing:.12em;color:var(--gold)}
+.alt{display:flex;gap:12px;align-items:center;width:100%;max-width:460px;border:1px solid var(--line);border-radius:16px;padding:10px;text-decoration:none;color:var(--fg);text-align:left;background:rgba(20,12,28,.7)}
+.alt img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--gold2)}
+.alt small{display:block;color:var(--muted);font-size:13px}
+.breath{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.9),rgba(233,201,143,.35) 55%,transparent 72%);box-shadow:0 0 60px rgba(240,138,60,.45);transform:scale(.55);transition:transform 3s ease-in-out}
+.breath.in{transform:scale(1.15)}
+.breath.out{transition-duration:4s;transform:scale(.55)}
+.bword{font-family:"GC",Georgia,serif;font-size:28px;color:var(--gold);min-height:1.2em}
+.ufond{position:absolute;inset:-12%;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s,background-image .6s;filter:saturate(1.35) brightness(.8);animation:breathe 12s ease-in-out infinite}
+.world.uni .ufond{opacity:1}
+.world .bgimg,.world .bgfill{transition:filter 1.6s,opacity 1.2s}
+.world.uni .bgimg,.world.uni .bgfill{opacity:0}
+.reveal{font-size:18px;padding:18px 30px}
+.reveal.lit{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 30px rgba(240,138,60,.4)}50%{box-shadow:0 0 60px rgba(255,214,150,.9)}}
+.orb{width:min(74vw,340px);aspect-ratio:1;border-radius:28px;overflow:hidden;border:1px solid rgba(233,201,143,.7);box-shadow:0 0 50px rgba(233,201,143,.45),0 0 120px rgba(240,138,60,.3);animation:floaty 7s ease-in-out infinite}
+.orb img{width:100%;height:100%;object-fit:cover;display:block}
+.orb.pop{animation:popin 1.1s cubic-bezier(.2,1.3,.4,1) both,floaty 7s 1.1s ease-in-out infinite}
+@keyframes popin{from{transform:scale(.4) rotate(-6deg);opacity:0;filter:blur(10px)}to{transform:none;opacity:1;filter:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#sw .kind,#sw .hook,#sw .hint,#sw h2{text-shadow:0 0 14px #07060a,0 0 28px #07060a}
+.world.pre .bgimg,.world.pre .bgfill{opacity:0}
+.world.emerge .bgimg{animation:emerge 2.4s cubic-bezier(.2,.8,.2,1) both}
+.world.emerge .bgfill{animation:fadein 2.4s ease both}
+@keyframes emerge{from{opacity:0;transform:scale(1.25);filter:blur(14px) brightness(1.8)}to{opacity:1;transform:none;filter:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+#tunnel{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:0;transition:opacity 2.2s ease}
+#tunnel.go{opacity:1}
+.world.arrived .bgimg{animation:none}
+.world.arrived .smoke{opacity:.42}
+.stp{display:none;flex-direction:column;align-items:center;gap:20px;width:100%}
+.stp.on{display:flex;animation:fade .9s ease both}
+.gift{width:100%;max-width:440px;padding:34px 22px;border-radius:24px;border:1px solid var(--gold);background:radial-gradient(circle at 50% 40%,rgba(233,201,143,.18),rgba(7,6,10,.5));box-shadow:0 0 50px rgba(233,201,143,.3);animation:unwrap 1.2s cubic-bezier(.2,1.2,.4,1) both}
+.gift .gc{font-size:clamp(26px,6vw,34px);color:var(--gold);line-height:1.25}
+@keyframes unwrap{from{transform:scale(.6) rotateX(70deg);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+.ritual{width:100%;max-width:460px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.ritual label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:18px;cursor:pointer;background:rgba(7,6,10,.35);text-shadow:0 0 10px #07060a}
+#qback{margin-top:6px}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.6s;background:radial-gradient(ellipse 70% 55% at 50% 45%,rgba(7,6,10,.82) 0%,rgba(7,6,10,.55) 55%,rgba(7,6,10,.1) 100%)}
+.shade.on{opacity:1}
+.gift{background:none;box-shadow:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:28px 8px}
+.muse{position:absolute;top:-15%;right:-10vw;height:100%;width:auto;max-width:none;opacity:0;mix-blend-mode:screen;transition:opacity 3s ease;pointer-events:none}
+@media (min-aspect-ratio:1/1){.muse{right:4vw}}
+.world.arrived .muse{opacity:0}
+.world.uni .muse{animation:none;opacity:0}
+@keyframes musebreath{0%,100%{opacity:.32}50%{opacity:.46}}
+.deep{position:absolute;inset:0;opacity:0;transition:opacity 1.6s;background:radial-gradient(ellipse 90% 70% at 50% 40%,#2b1544 0%,#170b26 45%,#07060a 100%)}
+.world.calm .deep{opacity:1}
+.world.calm .bgimg,.world.calm .bgfill,.world.calm .smoke{opacity:0}
+.world.calm .muse{opacity:.4;animation:musebreath 10s ease-in-out infinite}
+.world .bgimg,.world .bgfill,.world .smoke{transition:opacity 1.6s,filter 1.6s}
+.navi{display:flex;align-items:center;gap:0;margin-top:10px;text-decoration:none;color:var(--muted);font-size:14px;text-align:left;max-width:360px}
+.navi img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--gold2);margin-right:-10px;box-shadow:0 0 12px rgba(233,201,143,.3)}
+.navi span{margin-left:22px;text-shadow:0 0 12px #07060a;text-decoration:underline;text-decoration-color:rgba(233,201,143,.4);text-underline-offset:3px}
+.one{font-size:clamp(30px,7.5vw,44px);color:var(--gold);text-shadow:0 0 18px #07060a,0 0 40px #07060a;animation:fade 2s ease both}
+.modal{position:fixed;inset:0;z-index:8;background:rgba(7,6,10,.8);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .5s ease both}
+.mbox{position:relative;width:min(460px,100%);max-height:92dvh;display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid var(--line);border-radius:24px;padding:22px 16px 14px;background:radial-gradient(circle at 50% 0,#2b1544,#0e0816 70%)}
+.mbox iframe{width:100%;height:min(470px,60dvh);border:0;border-radius:16px;background:transparent}
+.mclose{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;color:var(--gold);font-size:28px;cursor:pointer}
+.btn.big{font-size:18px;padding:18px 28px;max-width:340px;line-height:1.3}
+.link{font:400 14px "Jost",sans-serif;color:var(--fg);opacity:.85;background:none;border:0;padding:8px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(233,201,143,.45)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;color:var(--muted)}
+.links.small .link{font-size:13px;opacity:.7}
+.mosaic{position:fixed;inset:0;z-index:8;background:radial-gradient(circle at 50% 0,#2b1544,#07060a 75%);overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 16px 40px;animation:fade .5s ease both}
+.mhead{display:flex;justify-content:center;align-items:center;position:relative;margin-bottom:6px}.mhead .gc{font-size:26px;color:var(--gold);margin:0}.mhead .mclose{position:absolute;right:0;top:-6px}
+.mosaic h3{font:500 12px "Jost",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);text-align:center;margin:22px 0 10px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,150px),1fr));gap:10px;max-width:760px;margin:0 auto}
+.tile{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#120a1c;cursor:pointer;padding:0}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.tile:hover img{transform:scale(1.06)}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:22px 6px 7px;font:400 12px/1.25 "Jost",sans-serif;color:#fff;background:linear-gradient(transparent,rgba(7,6,10,.9));text-align:center}
+.casqueW{position:relative;width:min(34vw,140px);margin:max(9dvh,36px) auto 0;animation:rise 2s 1.2s ease both}#s1 .casque{width:100%;height:auto;display:block;filter:drop-shadow(0 0 16px rgba(220,215,255,.45))}.shootS{position:absolute;inset:-20% -40%;width:180%;height:140%;overflow:visible}
+.shoot{stroke-dasharray:60 400;stroke-dashoffset:60;animation:shoot 5s 2.4s ease-in infinite}
+@keyframes shoot{0%{stroke-dashoffset:60;opacity:0}5%{opacity:1}30%{stroke-dashoffset:-340;opacity:0}100%{stroke-dashoffset:-340;opacity:0}}
+#sr .ask{font:500 12px "Jost",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--fg);opacity:.75}
+#tr2{font:300 italic clamp(19px,4.4vw,23px)/1.5 "Jost",sans-serif;color:#fff6e6;max-width:30ch;text-shadow:0 0 18px rgba(7,6,10,.9),0 0 30px rgba(186,140,255,.25)}
+#tr2:not(:empty)::before{content:"";display:block;width:56px;height:1px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+[tabindex="-1"]:focus{outline:none}
+#mute{position:fixed;top:12px;right:12px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(7,6,10,.6);color:var(--gold);font-size:18px;cursor:pointer;display:none}
+@media (prefers-reduced-motion:reduce){.scene.on,.world.on,.logo,.logo-sub,.logo-line,.speck,.inv,.casque,.shoot,.smoke,.ring,.flash,.bokeh,.star,.world .bgimg{animation:none!important}.bokeh{opacity:.5}.bub .bi{animation:none!important;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="mute" type="button" aria-label="Couper le son">🔊</button>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<canvas id="tunnel" aria-hidden="true"></canvas>
+<div class="shade" id="shade" aria-hidden="true"></div>
+<div class="world pre" id="world" aria-hidden="true"><div class="bgfill"></div><div class="bgimg"></div><div class="deep"></div><img class="muse" src="deesse.webp" alt=""><div class="ufond" id="ufond"></div><div class="vig"></div><div id="sky"></div><div class="smoke a"></div><div class="smoke b"></div><div class="smoke c"></div><div class="ring"></div></div>
+
+<section class="scene on" id="s1" aria-label="L'entrée"><div class="top dust" id="dust">
+ <h1 class="logo"><img src="logo.png" alt="Alessa" style="width:min(40vw,190px);height:auto;display:block"></h1><div class="logo-line"></div><p class="logo-sub">FICTION AUDIO IMMERSIVE</p>
+<div class="casqueW"><img class="casque" src="casque.png" alt=""><svg class="shootS" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><path class="shoot" d="M-60 30 L220 120" stroke="url(#sg)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></div>
+</div><div class="center"><div class="inv">
+  <p class="invite">Mets ton casque.<br>Ferme les yeux un instant.</p>
+ <button class="btn" id="enter" type="button">Touche pour entrer</button>
+ <p class="hint">Pense à activer le son de ton téléphone.</p>
+</div></div></section>
+
+<section class="scene" id="s2" aria-labelledby="t2"><div class="center">
+ <div class="stp on" id="e1"><p class="gc one" id="t2">Ici, tu es entre deux mondes.</p></div>
+ <div class="stp" id="e2"><div class="veil soul" style="align-items:center">
+  <p class="gc" style="font-size:clamp(24px,5.6vw,32px)">Il est temps de faire une pause.</p>
+  <p>De rencontrer qui tu es vraiment, de découvrir tes pouvoirs, et de comprendre que le miracle, c'est toi.</p>
+  <div><button class="btn" id="ready" type="button">Je suis prête ✨</button></div>
+ </div></div>
+</div></section>
+
+<section class="scene" id="sb" aria-labelledby="tb"><div class="center"><div class="veil soul" style="align-items:center">
+ <p class="gc" id="tb">Pose-toi. Ici, rien ne presse. Respire avec moi.</p>
+ <div class="breath" id="breath" aria-hidden="true"></div>
+ <p class="bword" id="bword" aria-live="polite"></p>
+ <button class="ghost" id="skip" type="button">Passer</button>
+</div></div></section>
+
+<section class="scene" id="sq" aria-labelledby="tq"><div class="center">
+ <div class="dots" id="dots"></div>
+ <p class="ask">Ton âme te demande</p>
+ <h2 id="tq"></h2>
+ <div class="chips" id="chips"></div>
+ <p class="hint swipehint">Glisse sur le côté pour revenir en arrière</p>
+ <button class="ghost" id="qback" type="button" hidden>← Revenir</button>
+</div></section>
+
+<section class="scene" id="sr" aria-labelledby="tr"><div class="center res">
+ <div class="stp on" id="m1">
+  <p class="ask" id="hello">Le message de ton âme</p>
+  <p class="msg" id="tr"></p>
+  <p id="tr2"></p>
+  <button class="btn" id="toM2" type="button">Découvrir mon mantra</button>
+ </div>
+ <div class="stp" id="m2">
+  <p class="ask" id="sayLab">Ton mantra</p>
+  <div class="gift" id="gift"><p class="gc" id="say"></p></div>
+  <p class="hint" id="sayHint">Répète-le à voix haute, trois fois.</p>
+  <button class="btn" id="toM3" type="button">Faire mon petit rituel</button>
+ </div>
+ <div class="stp" id="m3">
+  <p class="ask" id="ritLab">Ton petit rituel d'aujourd'hui</p>
+  <div class="ritual" id="ritual"></div>
+  <p class="reward" id="reward" aria-live="polite"></p>
+  <button class="btn reveal" id="reveal" type="button">Quel voyage ton âme veut-elle que tu découvres ? ✨</button>
+ <button class="ghost" id="again" type="button">Refaire le voyage</button>
+ </div>
+</div></section>
+
+<section class="scene" id="sw" aria-labelledby="pName"><div class="center res">
+ <div class="orb" id="orb"><img id="orbImg" alt=""></div>
+ <p class="kind" id="pKind"></p>
+ <h2 id="pName"></h2>
+ <p class="hook" id="pHook"></p>
+ <p class="hint" id="pTag"></p>
+ <div class="player" id="player"><button class="play" id="play" type="button" aria-label="Écouter l'avant-goût">▶</button><div style="flex:1"><span>Écoute un avant-goût, et ressens…</span><div class="bar"><i id="prog"></i></div></div></div>
+ <a class="btn big" id="pGo" target="_blank" rel="noopener">Découvrir le voyage que mon âme veut vivre</a>
+ <button class="link" id="offerBtn" type="button">✨ Voir l'offre du moment</button>
+ <div class="offer" id="offer" hidden><span id="offerTxt"></span><span class="code" id="code"></span><button class="ghost" id="copy" type="button">Copier le code</button><span class="hint">Colle-le au moment de valider ta commande.</span></div>
+ <button class="ghost" id="msgBtn" type="button">Rester connectée à la magie d'Alessa 💌</button>
+ <div class="links"><button class="link" id="other" type="button">Voir un autre monde</button><span>·</span><button class="link" id="allBtn" type="button">Tous mes mondes</button></div>
+ <div class="links small"><button class="link" id="back" type="button">Revenir à mon message</button><span>·</span><button class="link" id="restart" type="button">Recommencer</button><span>·</span><button class="link" id="keep" type="button">Garder mon message</button></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<div class="modal" id="modal" hidden><div class="mbox"><button class="mclose" id="mclose" type="button" aria-label="Fermer">×</button>
+ <p class="gc" style="font-size:24px;color:var(--gold);margin:0 0 6px">Reste connectée à la magie d'Alessa</p>
+ <p class="hint" style="margin:0 0 10px">Au quotidien : les messages, les pensées, les énergies de chaque lune, les nouveaux mondes et les offres du moment.</p>
+ <iframe id="mframe" title="Recevoir les messages d'Alessa" loading="lazy"></iframe>
+ <a class="hint" href="https://vivant.gardiendelaterre.com/forms/messages-alessa?tagIds=0fb895bc-01b5-4149-8208-e85d2d5f8f38" target="_blank" rel="noopener">Le formulaire ne s'affiche pas ? Ouvre-le ici</a></div></div>
+<div class="mosaic" id="mosaic" hidden><div class="mhead"><p class="gc">Tous mes mondes</p><button class="mclose" id="mosClose" type="button" aria-label="Fermer">×</button></div><div id="mosGrid"></div></div>
+<audio id="teaser" preload="none"></audio>
+<audio id="aVoice" src="s/voix-entree.mp3" preload="auto"></audio><audio id="aAmb" src="s/amb.mp3" loop preload="auto"></audio><audio id="aDoor" src="s/door.mp3" preload="auto"></audio><audio id="aPick" src="s/pick.mp3" preload="auto"></audio><audio id="aRew" src="s/reward.mp3" preload="auto"></audio>
+
+<script>
+{
+/* L'offre du moment : à mettre à jour à chaque saison */
+const OFFRE={code:"NOEL2026",texte:"−50 % sur tous les coffrets, jusqu'au 25 décembre",fin:"2026-12-25T23:59:00"};
+const U="https://univers.lamagiedalessa.com/";
+const YAW0=.785;
+const SERIE="Série de Fiction audio immersive®",PROG="Programme";
+/* Les univers. t = teaser, s = série */
+const P={"lilith": {"n": "Lilith", "k": "Série de Fiction audio immersive®", "s": 1, "t": 1, "tag": "La vérité cachée sur l'origine de l'humanité.", "hook": "Tu n'écoutes pas Lilith. Tu la traverses.", "msg": "Au commencement, il y avait un souffle. Ce souffle, c'est toi. Tu n'as rien à prouver : tu as seulement à te souvenir.", "say": "Je suis le souffle qui donne vie.", "r": ["Pose ta main sur ton ventre et sens ton souffle aller et venir.", "Écris une chose que tu veux faire naître, même petite.", "Ce soir, regarde une flamme et laisse-la te parler."], "u": "https://www.lamagiedalessa.com/product-page/lilith", "th": "cosmos"}, "saba": {"n": "Saba", "k": "Série de Fiction audio immersive®", "s": 1, "t": 1, "tag": "La quête des âmes jumelles.", "hook": "Saba, c'est toi.", "msg": "Tu n'es pas une moitié qui attend l'autre. Tu es un royaume entier. Et c'est ainsi que l'amour te reconnaît.", "say": "Je suis entière, et l'amour me reconnaît.", "r": ["Écris trois choses douces et trois choses puissantes en toi.", "Une main sur le cœur, l'autre sur le ventre : respire et réunis-les.", "Offre-toi un geste de reine : un bain, une fleur, un moment rien qu'à toi."], "u": "https://www.lamagiedalessa.com/product-page/saba", "th": "desert"}, "la-princesse-du-desert": {"n": "La princesse du désert", "k": "Série de Fiction audio immersive®", "s": 1, "t": 1, "tag": "Reprendre son pouvoir et trouver sa place.", "hook": "Tu t'es toujours relevée. Aujourd'hui, tu vas te souvenir de qui tu es.", "msg": "Tu as traversé des déserts que personne n'a vus. Et tu es encore là, debout. Ta place n'est pas à chercher : elle t'attend.", "say": "Je reprends ma place, celle qui m'attend depuis toujours.", "r": ["Écris une épreuve que tu as traversée, et la force qu'elle t'a laissée.", "Tiens-toi droite une minute, épaules ouvertes, comme une reine.", "Dis non, avec douceur, à une chose qui ne te ressemble plus."], "u": "https://www.lamagiedalessa.com/product-page/la-princesse-du-d%C3%A9sert", "th": "desert"}, "foret-des-ames": {"n": "La forêt des âmes", "k": "Série de Fiction audio immersive®", "s": 1, "tag": "Découvre les dons et pouvoirs qui dorment en toi.", "hook": "Un voyage durant lequel tu seras le héros.", "msg": "La forêt sait des choses sur toi que tu as oubliées. Tes dons ne sont pas perdus : ils dorment, comme des graines sous la terre.", "say": "Mes dons s'éveillent, je les accueille avec joie.", "r": ["Marche dehors et écoute un seul son, jusqu'au bout.", "Écris ce que les autres viennent toujours chercher auprès de toi.", "Pose ta main sur un arbre et remercie-le d'être là."], "u": "https://www.lamagiedalessa.com/product-page/le-secret-de-la-for%C3%AAt-des-%C3%A2mes-d%C3%A9couvre-les-dons-et-pouvoirs-qui-dorment-en-toi", "th": "leaves"}, "eveil-des-atlantes": {"n": "L'éveil des Atlantes", "k": "Série de Fiction audio immersive®", "s": 1, "t": 1, "tag": "Le passage est ouvert.", "hook": "Ici, tu ne regardes pas l'histoire. Tu la vis.", "msg": "Quelque chose en toi se souvient d'un monde de lumière. Le passage est ouvert. Tu n'as qu'à faire le premier pas.", "say": "Je suis l'héroïne de mon histoire, et le passage est ouvert.", "r": ["Ferme les yeux et imagine une cité de lumière sous l'océan.", "Écoute une musique qui t'emmène loin, les yeux fermés.", "Fais aujourd'hui une chose que tu n'as jamais faite, même minuscule."], "u": "https://www.lamagiedalessa.com/product-page/l-%C3%A9veil-des-atlantes", "th": "water"}, "voyage-au-coeur-d-atlantide": {"n": "Voyage au cœur d'Atlantide", "k": "Série de Fiction audio immersive®", "s": 1, "tag": "Guérir et activer ton pouvoir intérieur.", "hook": "7 jours avec tes guides atlantes pour guérir ton âme et activer tes dons.", "msg": "Ce qui a été blessé en toi n'est pas cassé. Ça attend seulement d'être aimé. Et tu n'as pas à guérir seule.", "say": "Je m'autorise à guérir, et ma lumière revient.", "r": ["Bois un verre d'eau lentement, comme si elle te lavait de l'intérieur.", "Pose tes mains là où ça fait mal, et respire dedans.", "Écris une chose que tu es prête à laisser guérir."], "u": "https://www.lamagiedalessa.com/product-page/guerir-et-activer-son-pouvoir-interieur", "th": "water"}, "la-rose-de-jericho": {"n": "La Rose de Jéricho", "k": "Série de Fiction audio immersive®", "s": 1, "t": 1, "tag": "Incarner le divin sur Terre.", "hook": "Tu sens cet appel au fond de toi : quelque chose doit changer.", "msg": "Même après la plus longue sécheresse, la rose de Jéricho refleurit. Toi aussi. Rien n'est jamais vraiment mort en toi.", "say": "Je renais, encore et toujours.", "r": ["Écris ce qui doit changer, sans te juger.", "Mets une fleur ou une plante près de toi aujourd'hui.", "Fais un geste qui ressemble à un nouveau départ, même tout petit."], "u": "https://www.lamagiedalessa.com/product-page/la-rose-de-jericho-incarne-le-divin-sur-terre", "th": "petals"}, "karma-serie": {"n": "Karma, la série", "k": "Série de Fiction audio immersive®", "s": 1, "t": 1, "tag": "La série dont tu es le héros.", "hook": "Et si l'histoire n'était pas celle qu'on nous a racontée ?", "msg": "Ce qui se répète dans ta vie n'est pas une punition. C'est une porte qui frappe pour que tu l'ouvres enfin.", "say": "Je me souviens, et je me libère.", "r": ["Écris une situation qui revient sans cesse dans ta vie.", "Demande-toi doucement : quand est-ce que ça a commencé ?", "Respire en imaginant que tu poses à terre un sac trop lourd."], "u": "https://www.lamagiedalessa.com/product-page/karma", "th": "cosmos"}, "la-puissance-du-feminin": {"n": "La puissance du féminin", "k": "Série de Fiction audio immersive®", "s": 1, "tag": "Éveiller ton féminin sacré.", "hook": "Prête à rencontrer les déesses qui ont changé le monde ?", "msg": "Ta puissance n'est pas dure. Elle est douce, sauvage et sacrée, comme la Terre. Il est temps de la laisser danser.", "say": "Je suis une femme puissante, douce et sacrée.", "r": ["Danse seule, sur une musique que tu aimes, juste pour toi.", "Écris le nom d'une femme qui t'inspire, et ce qu'elle réveille en toi.", "Fais de ta douche ou de ton bain un rituel sacré."], "u": "https://www.lamagiedalessa.com/product-page/comment-activer-et-decouvrir-son-feminin-sacre", "th": "petals"}, "se-connecter-a-son-ame": {"n": "Se connecter à son âme", "k": "Série de Fiction audio immersive®", "s": 1, "tag": "Voyage au cœur de ton âme.", "hook": "Et si tu revenais à l'origine de ta vie ?", "msg": "Ton âme ne t'a jamais quittée. Elle attend simplement que tu fasses assez silence pour l'entendre.", "say": "J'écoute mon âme, elle sait le chemin.", "r": ["Ferme les yeux et demande-lui : de quoi as-tu besoin ?", "Écris la première réponse qui vient, sans réfléchir.", "Offre-toi dix minutes de silence, sans écran."], "u": "https://www.lamagiedalessa.com/product-page/voyage-au-coeur-de-son-%C3%A2me", "th": "sirius"}, "miracle": {"n": "Miracle", "k": "Programme", "t": 1, "tag": "28 jours pour faire de ta vie un miracle.", "hook": "Et si tu changeais ta façon de voir… et que les miracles apparaissaient partout ?", "msg": "Les miracles ne tombent pas du ciel. Ils apparaissent dès que tu changes de regard. Et ton regard est en train de changer.", "say": "Je vois les miracles partout, et ils me voient.", "r": ["Regarde le ciel une minute, comme si c'était la première fois.", "Écris le petit miracle de ta journée, même minuscule.", "Souris à quelqu'un, sans raison."], "u": "https://www.lamagiedalessa.com/product-page/miracle", "th": "stars"}, "je-manifeste": {"n": "Je manifeste", "k": "Programme", "t": 1, "tag": "30 jours pour manifester ta nouvelle réalité.", "hook": "Tout commence par toi.", "msg": "Tout ce que tu vois autour de toi a d'abord été une pensée. Ta vie aussi. Il est temps de créer en conscience.", "say": "Je crée ma réalité, avec joie et confiance.", "r": ["Écris une chose que tu désires, au présent, comme si elle était déjà là.", "Range un petit coin de ta maison : fais de la place au nouveau.", "Dis merci pour trois choses que tu as déjà."], "u": "https://www.lamagiedalessa.com/product-page/30-jours-pour-manifester-mes-r%C3%AAves", "th": "embers"}, "30-jours-pour-attirer-l-amour": {"n": "30 jours pour attirer l'amour", "k": "Programme", "t": 1, "tag": "Attirer l'amour véritable.", "hook": "L'amour véritable commence par celui que tu te portes.", "msg": "On ne t'a peut-être pas toujours aimée comme tu le méritais. Mais aujourd'hui, l'amour peut commencer par toi.", "say": "Je suis digne d'être aimée telle que je suis.", "r": ["Pose ta main sur ton cœur et dis-lui merci.", "Écris trois choses que tu aimes chez toi.", "Offre-toi un vrai moment, rien qu'à toi."], "u": "https://www.lamagiedalessa.com/product-page/30-jours-pour-attirer-l-amour", "th": "petals"}, "l-appel-des-gardiens": {"n": "L'Appel des Gardiens", "k": "Programme", "t": 1, "tag": "30 jours pour retrouver le sens de ta vie.", "hook": "Se souvenir de qui l'on est. Et œuvrer pour plus grand que soi.", "msg": "Tu n'es pas perdue. Tu es appelée. Le vivant a besoin de ce que toi seule peux donner.", "say": "Je me souviens de qui je suis, et je prends ma place.", "r": ["Écris ce que tu aimais faire quand tu étais enfant.", "Marche dix minutes dehors, sans téléphone, et regarde le vivant.", "Aujourd'hui, chaque fois que tu prends, donne quelque chose."], "u": "https://www.lamagiedalessa.com/product-page/30-jours-pour-retrouver-le-sens-de-ta-vie", "th": "leaves"}, "karma-30-jours": {"n": "Karma, 30 jours", "k": "Programme", "t": 1, "tag": "30 jours pour te libérer et créer ta nouvelle vie.", "hook": "Le karma n'est pas une fatalité. À l'origine, ce mot veut dire action.", "msg": "Ton passé t'a appris des choses. Il n'a pas le droit de décider de ton avenir. Tu peux choisir, maintenant.", "say": "Je libère le passé, je choisis ma liberté.", "r": ["Écris ce que tu veux laisser partir, puis déchire la feuille.", "Pardonne-toi une petite chose aujourd'hui.", "Fais un geste nouveau, au lieu du geste habituel."], "u": "https://www.lamagiedalessa.com/product-page/karmaprogramme", "th": "embers"}, "moon": {"n": "MOON", "k": "Programme", "tag": "Tes rituels de nouvelle lune et de pleine lune.", "hook": "À chaque lune, un rendez-vous sacré avec toi-même.", "msg": "Comme la lune, tu as tes cycles. Tu n'as pas à briller tout le temps. Tu as le droit de te retirer, et de revenir pleine.", "say": "J'honore mes cycles, je prends soin de moi.", "r": ["Regarde la lune ce soir, ou imagine-la.", "Écris une intention pour le cycle qui vient.", "Allume une bougie et offre-toi un moment de calme."], "u": "https://www.lamagiedalessa.com/product-page/moon", "th": "stars"}, "vivant": {"n": "Vivant", "k": "Voyage intérieur", "url": "https://vivant.gardiendelaterre.com/voyage-interieur-vivant", "nooffer": 1, "tag": "Un voyage intérieur pour revenir au vivant.", "hook": "Et Georges, ton gardien, à tes côtés chaque jour.", "msg": "Tu es vivante. Le vent, l'eau, les arbres, les animaux te le rappellent chaque jour. Reviens à ton souffle, reviens chez toi.", "say": "Je respire, je suis vivante, je suis chez moi.", "r": ["Sors pieds nus quelques instants, ou pose ta main sur un arbre.", "Respire profondément cinq fois, les yeux fermés.", "Fais un geste doux pour un être vivant aujourd'hui."], "th": "leaves"}, "30-jours-de-magie": {"n": "30 jours de magie", "k": "Pour les enfants", "t": 1, "tag": "Dès 4 ans, un audio chaque matin.", "hook": "Chaque matin, un rendez-vous magique pour les petits magiciens et Gardiens de la Terre.", "msg": "Ton enfant porte déjà la magie en lui. Ton rôle n'est pas de la lui apprendre, mais de la garder vivante.", "say": "Je suis un petit magicien, et la Terre est mon amie.", "r": ["Demande-lui ce qui l'a émerveillé aujourd'hui.", "Regardez ensemble le ciel ou un animal, une minute, en silence.", "Le soir, dites ensemble un merci à la Terre."], "kid": 1, "u": "https://www.lamagiedalessa.com/product-page/30-jours-de-magie", "th": "stars"}, "l-ecole-des-ames": {"n": "L'école des âmes", "k": "Pour toute la famille", "s": 1, "t": 1, "tag": "Retrouver la magie en soi, dès 6 ans.", "hook": "Un royaume caché attend ceux qui sont prêts à voir.", "msg": "Les enfants voient ce que les grands ont oublié. Et si cette fois, c'était eux qui vous guidaient ?", "say": "Je crois en moi, et je suis le héros de mon histoire.", "r": ["Inventez ensemble une histoire où il est le héros.", "Écoutez un son de la nature, les yeux fermés, côte à côte.", "Demande-lui quel super pouvoir il aimerait avoir, et pourquoi."], "kid": 1, "u": "https://www.lamagiedalessa.com/product-page/l-%C3%A9cole-des-%C3%A2mes", "th": "stars"}, "contes-hypnotiques": {"n": "Les petits contes hypnotiques", "k": "Pour les enfants", "tag": "5 contes pour grandir avec confiance, dès 3 ans.", "hook": "Chaque soir, une histoire qui rassure et fait grandir.", "msg": "La confiance se plante tout doucement, le soir, avec une voix qui rassure. Tu es déjà ce refuge pour lui.", "say": "Je suis aimé, je suis en sécurité, je grandis en confiance.", "r": ["Au coucher, dis-lui trois choses que tu aimes chez lui.", "Respirez ensemble trois fois, comme un ballon qui se gonfle.", "Laisse-le choisir la fin d'une histoire."], "kid": 1, "u": "https://www.lamagiedalessa.com/product-page/les-contes-hypnotiques-enfants", "th": "stars"}, "la-boite-magique-des-gardiens": {"n": "La boîte magique des Gardiens de la Terre", "k": "Pour les enfants", "tag": "30 jours d'aventure pour les petits super-héros.", "hook": "Devenir, jour après jour, un petit Gardien de la Terre.", "msg": "Un enfant qui apprend à protéger le vivant devient un adulte qui protège le monde. Et tout commence par un jeu.", "say": "Je suis un petit Gardien de la Terre.", "r": ["Ramassez ensemble un déchet dans la nature.", "Plantez une graine, et donnez-lui un nom.", "Faites ensemble un geste doux pour un animal."], "kid": 1, "u": "https://www.lamagiedalessa.com/product-page/la-boite-magique-des-gardiens-de-la-terre", "th": "leaves"}, "doux-sommeil-pour-bebe": {"n": "Doux sommeil pour bébé", "k": "Pour maman et bébé", "tag": "L'ancrage maman-bébé pour des nuits apaisées.", "hook": "Une séance d'hypnose pour retrouver des nuits douces.", "msg": "Ton bébé ressent ton calme avant tes mots. Quand tu t'apaises, tu l'apaises.", "say": "Je suis calme, mon bébé est en sécurité dans mes bras.", "r": ["Respire lentement, ton bébé contre ton cœur.", "Chante-lui doucement, toujours la même mélodie.", "Accorde-toi cinq minutes de repos, sans culpabilité."], "kid": 1, "u": "https://www.lamagiedalessa.com/product-page/doux-sommeil-pour-b%C3%A9b%C3%A9-avec-l-hypnose", "th": "petals"}, "donner-vie-et-renaitre": {"n": "Donner vie et renaître", "k": "Pour la future maman", "tag": "Préparer la naissance, et renaître après.", "hook": "Un coffret d'hypnose pour vivre la naissance en confiance.", "msg": "Donner la vie, c'est aussi renaître. Ton corps sait. Tu peux lui faire confiance.", "say": "Mon corps sait donner la vie, je lui fais confiance.", "r": ["Pose tes mains sur ton ventre et parle à ton bébé.", "Respire longuement, comme une vague qui monte et redescend.", "Écris ce que tu souhaites lui transmettre."], "kid": 1, "u": "https://www.lamagiedalessa.com/product-page/donner-vie-et-rena%C3%AEtre-avec-l-hypnose", "th": "petals"}, "21-jours-pour-activer-l-abondance": {"n": "21 jours d'abondance", "k": "Programme", "tag": "Activer l'abondance et réaliser tes rêves.", "hook": "L'abondance est déjà en toi. Elle attend que tu lui ouvres la porte.", "msg": "L'abondance n'est pas quelque chose à poursuivre. C'est un état dans lequel tu peux entrer, dès aujourd'hui.", "say": "Je m'ouvre à l'abondance sous toutes ses formes.", "r": ["Écris dix choses que tu as déjà, et remercie pour chacune.", "Donne quelque chose aujourd'hui : un sourire, du temps, un geste.", "Visualise une minute ton rêve, comme s'il était déjà là."], "th": "sand", "u": "https://www.lamagiedalessa.com/product-page/21-jours-pour-activer-l-abondance-et-realiser-tes-reves"}, "30-jours-pour-renaitre": {"n": "30 jours pour renaître", "k": "Programme", "tag": "30 jours pour transformer ta vie.", "hook": "Renaître, c'est oser laisser partir l'ancien.", "msg": "Quelque chose en toi est prêt à partir, pour que quelque chose de plus vrai puisse naître. Tu peux laisser l'ancien s'en aller.", "say": "Je laisse partir l'ancien, je renais à moi-même.", "r": ["Donne ou jette un objet qui appartient à ton ancienne vie.", "Plonge tes mains dans l'eau et laisse-la emporter ce qui pèse.", "Écris la première phrase de ton nouveau chapitre."], "th": "embers", "u": "https://www.lamagiedalessa.com/product-page/30-jours-pour-renaitre"}, "7-jours-pour-se-lancer": {"n": "7 jours pour se lancer", "k": "Programme", "tag": "Oser enfin donner vie à tes projets.", "hook": "Le bon moment, c'est maintenant.", "msg": "Ton projet n'attend pas que tu sois prête. Il attend que tu fasses le premier pas.", "say": "J'ose, et la vie m'ouvre le chemin.", "r": ["Écris ton projet en une seule phrase.", "Fais aujourd'hui une toute petite action pour lui.", "Dis-le à voix haute, à quelqu'un ou à toi-même."], "th": "embers", "u": "https://www.lamagiedalessa.com/product-page/7-jours-pour-se-lancer"}, "amor": {"n": "AMOR", "k": "Programme", "tag": "30 jours pour remplir le vide en soi et te sentir entière.", "hook": "Ce vide en toi n'est pas une fatalité. C'est un rappel de qui tu es vraiment.", "msg": "Ce vide que tu ressens n'est pas un manque de toi. C'est la place que l'amour attend d'occuper, en commençant par le tien.", "say": "Je suis entière, je suis remplie d'amour.", "r": ["Pose tes mains sur ton cœur et reste là une minute.", "Écris ce qui te remplit vraiment, et fais-en une chose aujourd'hui.", "Dis-toi : « Je suis là pour moi. »"], "th": "petals", "u": "https://www.lamagiedalessa.com/product-page/amor-30-jours-pour-remplir-le-vide-en-soi-et-se-sentir-entier"}, "atlantide-et-les-7-dimensions": {"n": "Atlantide et les 7 dimensions", "k": "Livre audio", "tag": "Et si le temps n'existait pas ?", "hook": "Un livre audio pour voyager entre les dimensions.", "msg": "Tu es plus vaste que le temps et l'espace où tu crois vivre. Ton âme voyage déjà entre les mondes.", "say": "Je suis plus vaste que ce que je crois.", "r": ["Ferme les yeux et imagine-toi au-dessus de la Terre.", "Écris un souvenir qui semble venir d'ailleurs.", "Regarde les étoiles ce soir, ou imagine-les."], "th": "cosmos", "u": "https://www.lamagiedalessa.com/product-page/atlantide"}, "ecrire-ton-futur": {"n": "Écrire ton futur", "k": "Programme", "tag": "21 jours pour changer la ligne de ton destin.", "hook": "Et si tu pouvais réécrire la suite de ton histoire ?", "msg": "Ton passé t'a amenée ici, mais ce n'est pas lui qui tient la plume. C'est toi.", "say": "J'écris mon futur, aujourd'hui.", "r": ["Écris une journée de ta vie idéale, dans un an, au présent.", "Choisis un geste de cette journée et fais-le aujourd'hui.", "Relis ton texte ce soir, et souris."], "th": "stars", "u": "https://www.lamagiedalessa.com/product-page/ecriretonfutur"}, "harmoniser-ses-chakras": {"n": "Harmoniser ses chakras", "k": "Voyage intérieur", "tag": "7 chakras, 7 voyages, et une harmonisation globale.", "hook": "Retrouver l'équilibre de tes énergies.", "msg": "Ton énergie a juste besoin de retrouver son chemin. Quand tout circule, tout s'apaise.", "say": "Mon énergie circule librement, je suis en équilibre.", "r": ["Respire en imaginant une lumière qui monte de tes pieds à ta tête.", "Pose une main là où ton corps a besoin d'attention.", "Bois de l'eau et bouge doucement ton corps."], "th": "stars", "u": "https://www.lamagiedalessa.com/product-page/harmoniser-ses-chakras"}, "initiation-a-la-numerologie": {"n": "Initiation à la numérologie", "k": "Livre audio", "tag": "Comprendre l'énergie des nombres dans ta vie.", "hook": "Les nombres racontent ton histoire.", "msg": "Rien n'est un hasard. Les nombres qui reviennent dans ta vie ont quelque chose à te dire.", "say": "J'écoute les signes, ils me guident.", "r": ["Additionne les chiffres de ta date de naissance, jusqu'à n'en garder qu'un.", "Note les nombres qui reviennent souvent autour de toi.", "Écris ce que ce chiffre t'évoque."], "th": "stars", "u": "https://www.lamagiedalessa.com/product-page/initiation-%C3%A0-la-numerologie"}, "karma-le-film": {"n": "Karma, le film", "k": "Film immersif", "tag": "Le film qui va changer ta vie.", "hook": "Tu crois regarder un film… mais c'est lui qui te regarde.", "msg": "L'ombre et la lumière vivent en toi. Il est temps de les regarder en face, sans peur.", "say": "J'accueille mon ombre, et je choisis la lumière.", "r": ["Écris une part de toi que tu caches.", "Dis-lui : « Je te vois, et je t'accepte. »", "Fais un geste qui vient de ta lumière."], "th": "cosmos", "url": "https://univers.lamagiedalessa.com/karma-le-film/"}, "la-magie": {"n": "La magie, 7 rituels", "k": "Rituels", "tag": "7 rituels de sorcière.", "hook": "Associe l'action à l'intention.", "msg": "La magie, c'est une intention claire et un geste juste. Tu as déjà ce pouvoir entre tes mains.", "say": "Mon intention crée, mon geste manifeste.", "r": ["Écris une intention claire, en une phrase.", "Allume une bougie et dis-la à voix haute.", "Fais un geste concret pour elle, aujourd'hui."], "th": "stars", "u": "https://www.lamagiedalessa.com/product-page/la-magie-7-rituels-de-sorciere"}, "le-message-des-arbres": {"n": "Le message des arbres", "k": "Oracle audio", "tag": "30 guidances pour guérir et grandir.", "hook": "Chaque jour, les arbres ont un message pour toi.", "msg": "Les arbres savent attendre, plier sans rompre, et renaître à chaque printemps. Ils ont un message pour toi.", "say": "Je suis enracinée, et je grandis vers la lumière.", "r": ["Va voir un arbre et pose ta main sur son écorce.", "Demande-lui ce que tu as besoin d'entendre.", "Écris le premier mot qui te vient."], "th": "leaves", "u": "https://www.lamagiedalessa.com/product-page/le-message-des-arbres-30-guidances-quotidiennes", "t": 1}, "les-7-cles-de-connexion-a-l-ame": {"n": "Les 7 clés de connexion à l'âme", "k": "Livre audio", "tag": "Sept clés pour te reconnecter à ton âme.", "hook": "La connexion à ton âme est un chemin, et tu en as les clés.", "msg": "La connexion à ton âme n'est pas un don réservé à quelques-uns. C'est un chemin, et tu en as les clés.", "say": "J'ai les clés, et mon âme m'ouvre la porte.", "r": ["Offre-toi dix minutes de silence.", "Pose une question à ton âme, et écris la réponse.", "Remercie-la, même si la réponse n'est pas encore là."], "th": "sirius", "u": "https://www.lamagiedalessa.com/product-page/les-7-cles-de-connexion-%C3%A0-l-ame-livre-audio-mp3"}, "sauvage": {"n": "Sauvage", "k": "Livre audio, pour toute la famille", "tag": "La petite fille qui parlait aux animaux.", "hook": "Avec Ellie, Georges le renard et Momo le chameau.", "msg": "Les enfants comprennent les animaux mieux que nous. Ils n'ont pas encore oublié que nous faisons partie de la même famille.", "say": "Je parle aux animaux avec mon cœur.", "r": ["Observez ensemble un animal, en silence.", "Imaginez ce qu'il aimerait vous dire.", "Faites un geste doux pour un animal."], "th": "desert", "u": "https://www.lamagiedalessa.com/product-page/sauvage", "kid": 1}, "trouver-sa-place": {"n": "Trouver sa place", "k": "Programme", "tag": "Ta mission de vie, en 7 jours de voyage intérieur.", "hook": "Et si ta place t'attendait depuis toujours ?", "msg": "Ta mission de vie n'est pas un mystère lointain. Elle se cache dans ce qui te fait vibrer.", "say": "Je trouve ma place, et elle me trouve.", "r": ["Écris ce qui te fait perdre la notion du temps.", "Demande à un proche ce qu'il admire chez toi.", "Fais aujourd'hui une chose qui te ressemble vraiment."], "th": "leaves", "u": "https://www.lamagiedalessa.com/product-page/trouver-sa-mission-de-vie-trouver-sa-place-avec-l-hypnose"}, "vibrer-et-trouver-l-amour": {"n": "Vibrer et trouver l'amour véritable", "k": "Programme", "tag": "7 jours pour vibrer et attirer l'amour véritable.", "hook": "L'amour véritable commence par ta vibration.", "msg": "L'amour vient à ce qui vibre comme lui. Plus tu t'aimes, plus tu l'attires.", "say": "Je vibre l'amour, et l'amour vient à moi.", "r": ["Mets une musique qui te fait vibrer, et danse.", "Écris trois choses que tu aimes chez toi.", "Offre un compliment sincère à quelqu'un."], "th": "petals", "u": "https://www.lamagiedalessa.com/product-page/vibrer-et-trouver-l-amour-veritable"}, "gardien-de-la-terre-le-film": {"n": "Gardien de la Terre", "k": "Fiction audio immersive®", "tag": "Le voyage dont tu es le héros.", "hook": "Une fiction audio immersive à écouter au casque.", "msg": "Le vivant t'appelle. Et si tu étais celle qui répond ?", "say": "Je suis Gardienne de la Terre.", "r": ["Sors et salue un arbre, un oiseau, le ciel.", "Fais un geste pour la Terre aujourd'hui.", "Écris ce que tu veux protéger."], "th": "leaves", "u": "https://www.lamagiedalessa.com/product-page/gardien-de-la-terre-le-voyage-dont-tu-es-le-h%C3%A9ros", "s": 1}};
+/* Les questions de l'âme : chaque réponse donne des points aux univers */
+const Q=[["Comment te sens-tu, là, maintenant ?", 2, [["Pleine d'élan, j'ai envie d'aller plus loin", ["l-appel-des-gardiens", "eveil-des-atlantes", "7-jours-pour-se-lancer", "foret-des-ames"], "Cet élan en toi n'est pas un hasard. C'est ton âme qui t'appelle plus loin."], ["J'ai envie de croire à nouveau", ["miracle", "foret-des-ames", "la-magie"], "Le simple fait d'avoir envie de croire, c'est déjà la magie qui revient."], ["Je veux manifester ce que je désire", ["je-manifeste", "21-jours-pour-activer-l-abondance", "ecrire-ton-futur"], "Ce que tu désires te cherche aussi. Il est temps de lui ouvrir la porte."], ["J'ai un rêve à réaliser", ["7-jours-pour-se-lancer", "je-manifeste", "ecrire-ton-futur", "la-princesse-du-desert"], "Ce rêve ne t'a pas été donné par hasard. Tu as déjà en toi ce qu'il faut pour le vivre."], ["J'ai besoin de lâcher prise", ["vivant", "30-jours-pour-renaitre", "moon", "harmoniser-ses-chakras"], "Tu n'as pas besoin de tout porter. Ce que tu lâches aujourd'hui fait de la place à ce qui vient."], ["Fatiguée, vidée", ["vivant", "harmoniser-ses-chakras", "voyage-au-coeur-d-atlantide", "le-message-des-arbres"], "Tu as tant donné. Aujourd'hui, c'est à toi de recevoir."], ["Seule, j'ai soif d'amour", ["30-jours-pour-attirer-l-amour", "amor", "saba", "vibrer-et-trouver-l-amour"], "Tu n'es pas seule. Même maintenant, quelque chose veille sur toi."], ["Perdue, je cherche ma place", ["l-appel-des-gardiens", "trouver-sa-place", "la-princesse-du-desert", "se-connecter-a-son-ame"], "Se sentir perdue, c'est souvent le moment juste avant de se trouver."], ["Le passé me retient, tout se répète", ["karma-30-jours", "karma-serie", "karma-le-film", "30-jours-pour-renaitre"], "Tu n'es pas ton passé. Tu es celle qui a eu la force de le traverser."]]], ["Si ton âme pouvait demander une seule chose, ce serait…", 3, [["L'amour véritable", ["30-jours-pour-attirer-l-amour", "saba", "vibrer-et-trouver-l-amour", "amor"]], ["L'abondance", ["je-manifeste", "21-jours-pour-activer-l-abondance"]], ["La magie, les miracles", ["miracle", "la-magie", "foret-des-ames"]], ["Le sens de ma vie", ["l-appel-des-gardiens", "trouver-sa-place", "se-connecter-a-son-ame", "les-7-cles-de-connexion-a-l-ame"]], ["Ma puissance de femme", ["la-puissance-du-feminin", "la-princesse-du-desert", "lilith"]], ["Guérir, me libérer", ["voyage-au-coeur-d-atlantide", "karma-30-jours", "le-message-des-arbres", "harmoniser-ses-chakras"]], ["Renaître, tout changer", ["la-rose-de-jericho", "30-jours-pour-renaitre", "karma-serie"]], ["La paix, le lien avec le vivant", ["vivant", "moon", "gardien-de-la-terre-le-film"]], ["Comprendre les signes et les mystères", ["initiation-a-la-numerologie", "atlantide-et-les-7-dimensions", "les-7-cles-de-connexion-a-l-ame"]], ["L'aventure, le rêve", ["eveil-des-atlantes", "lilith", "gardien-de-la-terre-le-film"]]]], ["Ferme les yeux une seconde. Quel monde t'appelle ?", 3, [["Le désert et ses étoiles", ["la-princesse-du-desert", "saba"]], ["L'océan et la cité engloutie", ["eveil-des-atlantes", "voyage-au-coeur-d-atlantide", "atlantide-et-les-7-dimensions"]], ["La forêt mystique", ["foret-des-ames", "le-message-des-arbres", "vivant", "gardien-de-la-terre-le-film"]], ["Les origines du monde, les mystères cachés", ["lilith", "karma-serie", "karma-le-film"]], ["Les temples et les déesses", ["la-puissance-du-feminin", "saba", "la-rose-de-jericho", "la-magie"]], ["La lune et les étoiles", ["moon", "miracle", "se-connecter-a-son-ame", "initiation-a-la-numerologie"]], ["Ma vie d'aujourd'hui, transformée", ["je-manifeste", "30-jours-pour-attirer-l-amour", "l-appel-des-gardiens", "karma-30-jours", "ecrire-ton-futur", "7-jours-pour-se-lancer", "30-jours-pour-renaitre", "trouver-sa-place"]]]], ["Comment as-tu envie de voyager ?", 2, [["Vivre une aventure dont je suis l'héroïne", "SERIE"], ["Être accompagnée chaque jour, pas à pas", "PROG"], ["Laisse mon âme choisir", null]]]];
+const Q0=["Ce voyage, il est pour qui ?",0,[["Pour moi","moi"],["Pour mon enfant ou ma famille","kid"],["Pour l'offrir à quelqu'un que j'aime","offrir"]]];
+const QK=[
+ ["Ton enfant a quel âge ?", 3, [["Il n'est pas encore né", ["donner-vie-et-renaitre"]], ["C'est un bébé", ["doux-sommeil-pour-bebe"]], ["Entre 3 et 5 ans", ["contes-hypnotiques", "30-jours-de-magie"]], ["Entre 6 et 12 ans", ["l-ecole-des-ames", "la-boite-magique-des-gardiens", "sauvage", "30-jours-de-magie"]], ["On veut le vivre en famille", ["l-ecole-des-ames", "sauvage", "la-boite-magique-des-gardiens"]]]],
+ ["De quoi a-t-il besoin, en ce moment ?",2,[
+  ["De s'endormir paisiblement",["doux-sommeil-pour-bebe","contes-hypnotiques"],"Les nuits difficiles ne disent rien de toi comme parent. Elles demandent juste un peu plus de douceur."],
+  ["De prendre confiance en lui",["contes-hypnotiques","l-ecole-des-ames"],"La confiance de ton enfant grandit chaque fois que tu crois en lui."],
+  ["De retrouver la magie et l'émerveillement",["30-jours-de-magie","l-ecole-des-ames"],"Garder la magie vivante chez un enfant, c'est le plus beau cadeau qu'on puisse lui faire."],
+  ["D'aimer et de protéger la nature",["la-boite-magique-des-gardiens","sauvage","30-jours-de-magie"],"En apprenant à aimer le vivant, ton enfant apprend aussi à s'aimer."],
+  ["De vivre une aventure dont il est le héros",["l-ecole-des-ames","sauvage"],"Chaque enfant est le héros d'une histoire. Il a juste besoin qu'on lui ouvre la porte."],
+  ["D'un moment doux, rien qu'à nous deux",["doux-sommeil-pour-bebe","donner-vie-et-renaitre","contes-hypnotiques"],"Ces moments rien qu'à vous deux, c'est là que tout se tisse."]]]
+];
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let score={},step=0,mode="moi",feel="";
+
+/* ---------- le son (ambiance provisoire, en attendant celle de tes musiciens) ---------- */
+let muted=false,started=false;const amb=$("aAmb");
+function play(el,v=1){if(muted)return;try{const a=el.cloneNode();a.volume=v;a.play().catch(()=>{})}catch(_){}}
+function audioStart(){started=true;amb.volume=.6;amb.play().catch(()=>{});$("mute").style.display="block"}
+const sDoor=()=>play($("aDoor")),sPick=()=>play($("aPick"),.55),sReward=()=>play($("aRew"));
+function bell(){}
+function duck(on){if(!started||muted)return;if(on)amb.pause();else amb.play().catch(()=>{})}
+$("mute").onclick=()=>{muted=!muted;amb.muted=muted;$("teaser").muted=muted;if(!muted&&started)amb.play().catch(()=>{});$("mute").textContent=muted?"🔇":"🔊";$("mute").setAttribute("aria-label",muted?"Remettre le son":"Couper le son")};
+
+/* ---------- les paillettes, et l'ambiance de chaque univers ---------- */
+const cv=$("fx"),cx=cv.getContext("2d");let parts=[];const DPR=devicePixelRatio||1;
+const TH={default:{c:"246,214,150",vy:-.5,rate:.35},water:{c:"170,225,255",vy:-.7,ring:1,r:3,rate:.5},sand:{c:"240,196,125",vx:1.1,vy:.12,rate:.9,r:.9},
+ leaves:{c:"196,224,140",vy:.5,sway:1,leaf:1,r:3.2,rate:.25},stars:{c:"255,246,220",vy:-.12,tw:1,rate:.45},petals:{c:"246,186,200",vy:.55,sway:1,leaf:1,r:3.4,rate:.25},embers:{c:"245,150,70",vy:-1.3,rate:.5},
+ goldstar:{c:"255,224,160",vy:-.04,tw:1,r:1.3,cross:1},desert:{mix:["sand","sand","goldstar"],rate:.95},
+ sirius:{c:"190,222,255",vy:-.07,tw:1,r:1.5,cross:1,rate:.6},
+ neb:{c:"196,150,255",vy:-.18,r:2.4,tw:1},neb2:{c:"120,225,255",vy:-.12,r:1.5,tw:1,cross:1},streak:{c:"255,255,255",streak:1,r:1.1},
+ cosmos:{mix:["neb","neb2","neb","neb2","streak"],rate:.55}};
+let theme=TH.default;
+function size(){cv.width=innerWidth*DPR;cv.height=innerHeight*DPR}size();addEventListener("resize",size);
+function add(x,y,n,burst){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4;
+ parts.push({x:x*DPR,y:y*DPR,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:60+Math.random()*40,r:(.6+Math.random()*1.6)*DPR,t:0,c:"246,214,150"})}}
+function amb1(){let T=theme;if(T.mix)T=TH[T.mix[Math.random()*T.mix.length|0]];if(T.streak){parts.push({x:Math.random()*innerWidth*DPR,y:-10,vx:-(3+Math.random()*3)*DPR,vy:(3+Math.random()*2)*DPR,l:110,r:DPR,t:0,c:T.c,streak:1,ph:0});return}const v=.6+Math.random()*.8;let x=Math.random()*innerWidth,y=T.vy>0?-10:innerHeight+10;if(T.vx){x=-10;y=Math.random()*innerHeight}
+ parts.push({x:x*DPR,y:y*DPR,vx:((T.vx||0)+(Math.random()-.5)*.3)*DPR,vy:(T.vy||0)*v*DPR*(T.vx?1:1.4),l:400+Math.random()*300,r:((T.r||1)*(.6+Math.random()))*DPR,t:0,c:T.c,ring:T.ring,leaf:T.leaf,sway:T.sway,tw:T.tw,cross:T.cross,ph:Math.random()*6})}
+function burst(el,n=40){if(reduce)return;const b=el.getBoundingClientRect();add(b.left+b.width/2,b.top+b.height/2,n,true)}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);if(Math.random()<theme.rate)amb1();
+ parts=parts.filter(p=>p.t<p.l);for(const p of parts){p.t++;if(p.sp){p.ang+=.05+p.t/2500;p.rad*=.975;p.x=p.cx+Math.cos(p.ang)*p.rad;p.y=p.cy+Math.sin(p.ang)*p.rad}else{p.x+=p.vx+(p.sway?Math.sin(p.t/30+p.ph)*.8*DPR:0);p.y+=p.vy}
+  let a=Math.sin(Math.PI*p.t/p.l);if(p.tw)a*=.5+.5*Math.sin(p.t/12+p.ph);
+  if(p.streak){const g=cx.createLinearGradient(p.x,p.y,p.x-p.vx*9,p.y-p.vy*9);g.addColorStop(0,`rgba(${p.c},${a})`);g.addColorStop(1,`rgba(${p.c},0)`);cx.strokeStyle=g;cx.lineWidth=1.4*DPR;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*9,p.y-p.vy*9);cx.stroke()}
+  else if(p.ring){cx.strokeStyle=`rgba(${p.c},${a*.7})`;cx.lineWidth=DPR;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.stroke()}
+  else if(p.leaf){cx.fillStyle=`rgba(${p.c},${a*.75})`;cx.beginPath();cx.ellipse(p.x,p.y,p.r,p.r*.5,p.t/40+p.ph,0,7);cx.fill()}
+  else{cx.fillStyle=`rgba(${p.c},${a*.85})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();if(p.cross&&a>.6){const L=p.r*4;cx.strokeStyle=`rgba(${p.c},${(a-.6)*1.5})`;cx.lineWidth=.6*DPR;cx.beginPath();cx.moveTo(p.x-L,p.y);cx.lineTo(p.x+L,p.y);cx.moveTo(p.x,p.y-L);cx.lineTo(p.x,p.y+L);cx.stroke()}}}
+ requestAnimationFrame(loop)}
+if(!reduce)loop();
+
+/* le ciel féerique : étoiles, lumières qui montent, étoiles filantes */
+(function(){const sky=$("sky");
+ for(let i=0;i<70;i++){const t=document.createElement("i");t.className="star";t.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--dl:-${Math.random()*3}s`;sky.appendChild(t)}
+ for(let i=0;i<30;i++){const b=document.createElement("i");b.className="bokeh";const z=8+Math.random()*60;
+  b.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${100+Math.random()*10}%;--d:${16+Math.random()*18}s;--dl:-${Math.random()*30}s;--x:${(Math.random()-.5)*160}px;--o:${.35+Math.random()*.5}`;sky.appendChild(b)}
+ if(!reduce)setInterval(()=>{if($("world").classList.contains("off"))return;const s=document.createElement("i");s.className="shoot";s.style.left=(40+Math.random()*60)+"%";s.style.top=(Math.random()*40)+"%";sky.appendChild(s);setTimeout(()=>s.remove(),1400)},5200)})();
+/* traînée de lumière sous le doigt */
+let lastT=0;addEventListener("pointermove",e=>{if(reduce||$("world").classList.contains("off"))return;const n=performance.now();if(n-lastT<40)return;lastT=n;add(e.clientX,e.clientY,2,true)});
+
+/* ---------- le parcours ---------- */
+function show(id){document.querySelectorAll(".scene").forEach(s=>s.classList.toggle("on",s.id===id));$("shade").classList.toggle("on",["sb","sq","sr"].includes(id));$("world").classList.toggle("calm",["sb","sq","sr"].includes(id));$(id).scrollTop=0;
+ const h=$(id).querySelector("h2,.gc,.msg");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
+(function powder(){if(reduce)return;const d=$("dust");for(let i=0;i<70;i++){const e=document.createElement("i");e.className="speck";const a=Math.random()*6.28,r=60+Math.random()*170;
+ e.style.cssText=`left:${50+(Math.random()-.5)*44}%;top:${20+Math.random()*60}%;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r*.6}px;--d:${1.6+Math.random()*1.6}s;--w:${Math.random()*1.2}s`;d.appendChild(e)}})();
+/* ---------- le tunnel : on traverse un tube dont les parois sont tes mondes ---------- */
+let TN=null;
+function buildTunnel(){if(TN||!window.THREE)return;try{
+ const cvs=$("tunnel"),r=new THREE.WebGLRenderer({canvas:cvs,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(innerWidth,innerHeight,false);
+ const sc=new THREE.Scene();sc.background=new THREE.Color(0x07060a);sc.fog=new THREE.FogExp2(0x1a0d26,.018);
+ const cam=new THREE.PerspectiveCamera(78,innerWidth/innerHeight,.1,200);
+ const pts=[];for(let i=0;i<14;i++)pts.push(new THREE.Vector3(Math.sin(i*.7)*3,Math.cos(i*.5)*2,-i*10));
+ const path=new THREE.CatmullRomCurve3(pts);
+ const img=new Image();img.onload=()=>{const W=img.width,H=img.height,c=document.createElement("canvas");c.width=W;c.height=H*2;const g=c.getContext("2d");
+  g.drawImage(img,0,0);g.save();g.translate(0,H*2);g.scale(1,-1);g.drawImage(img,0,0);g.restore();
+  const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(2.4,1);
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(path,400,3.2,64,false),new THREE.MeshBasicMaterial({map:tx,side:THREE.BackSide}));sc.add(tube);
+  /* la lumière au bout du tunnel */
+  const gc=document.createElement("canvas");gc.width=gc.height=256;const gg=gc.getContext("2d"),rg=gg.createRadialGradient(128,128,0,128,128,128);
+  rg.addColorStop(0,"rgba(255,248,230,1)");rg.addColorStop(.25,"rgba(246,195,94,.9)");rg.addColorStop(.6,"rgba(240,138,60,.25)");rg.addColorStop(1,"rgba(0,0,0,0)");gg.fillStyle=rg;gg.fillRect(0,0,256,256);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),transparent:true,depthWrite:false,fog:false,blending:THREE.AdditiveBlending}));glow.scale.set(14,14,1);sc.add(glow);
+  /* poussière d'or dans le tube */
+  const N=900,pos=new Float32Array(N*3);for(let i=0;i<N;i++){const t=Math.random(),p=path.getPointAt(t),a=Math.random()*6.3,rr=Math.random()*2.6;pos[i*3]=p.x+Math.cos(a)*rr;pos[i*3+1]=p.y+Math.sin(a)*rr;pos[i*3+2]=p.z}
+  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  const dc=document.createElement("canvas");dc.width=dc.height=64;const dg=dc.getContext("2d"),dr=dg.createRadialGradient(32,32,0,32,32,32);dr.addColorStop(0,"rgba(255,240,200,1)");dr.addColorStop(.4,"rgba(246,214,150,.6)");dr.addColorStop(1,"rgba(0,0,0,0)");dg.fillStyle=dr;dg.fillRect(0,0,64,64);
+  sc.add(new THREE.Points(geo,new THREE.PointsMaterial({map:new THREE.CanvasTexture(dc),color:0xffffff,size:.12,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false})));
+  TN={r,sc,cam,path,glow,tx};};img.src="w/strip.jpg";
+ addEventListener("resize",()=>{if(!TN)return;TN.r.setSize(innerWidth,innerHeight,false);TN.cam.aspect=innerWidth/innerHeight;TN.cam.updateProjectionMatrix()});
+}catch(e){TN=null}}
+function sand(){const W=innerWidth,H=innerHeight;for(let i=0;i<420;i++){const a=Math.random()*6.3,d=Math.random()*.6,v=.25+Math.random()*1.4;
+ parts.push({x:(W/2+Math.cos(a)*W*d*.4)*DPR,y:(H/2+Math.sin(a)*H*d*.3)*DPR,vx:Math.cos(a)*v*DPR,vy:(Math.sin(a)*v-.25)*DPR,l:140+Math.random()*160,r:(.4+Math.random()*1.2)*DPR,t:0,c:Math.random()<.25?"255,246,225":"240,200,130",tw:1,ph:Math.random()*6})}}
+function flyTunnel(dur,done){if(!TN){done();return}const T=TN,t0=performance.now(),cv2=$("tunnel");cv2.classList.add("go");
+ let fired=false;
+ (function f(now){const k=Math.max(0,Math.min(1,(now-t0)/dur)),e=Math.pow(k,1.35),u=.02+e*.9;
+  if(!fired&&k>=.72){fired=true;cv2.classList.remove("go");done()}
+  const p=T.path.getPointAt(u),q=T.path.getPointAt(Math.min(u+.03,1));T.cam.position.copy(p);T.cam.lookAt(q);T.cam.rotation.z+=k*1.2;
+  T.glow.position.copy(T.path.getPointAt(Math.min(u+.12,1)));const sc=2.5+Math.pow(k,3)*40;T.glow.scale.set(sc,sc,1);T.tx.offset.y=k*.6;
+  T.r.render(T.sc,T.cam);if(k<1)requestAnimationFrame(f)})(t0)}
+buildTunnel();
+$("enter").onclick=()=>{audioStart();sDoor();const w=$("world");$("s1").classList.remove("on");
+ try{const vo=$("aVoice");if(!muted)vo.play().then(()=>{amb.volume=.35;vo.onended=()=>{amb.volume=.8}}).catch(()=>{})}catch(_){}
+ const arrive=()=>{w.classList.remove("pre");w.classList.add("in","arrived","emerge");if(!reduce)sand();
+  setTimeout(()=>{w.classList.remove("emerge");intro()},reduce?0:2400)};
+ if(reduce||!TN){arrive();return}
+ flyTunnel(6200,arrive)};
+$("ready").onclick=()=>{sPick();score={};step=0;mode="moi";feel="";breathe()};
+let bt=[];
+function breathe(){show("sb");const c=$("breath"),w=$("bword");let n=0;bt.forEach(clearTimeout);bt=[];
+ const cyc=()=>{if(n===3){w.textContent="Ton âme est prête à parler.";bt.push(setTimeout(goAsk,2200));return}n++;
+  c.className="breath in";w.textContent="Inspire…";
+  bt.push(setTimeout(()=>{c.className="breath out";w.textContent="Expire…"},3000));
+  bt.push(setTimeout(cyc,7000))};
+ if(reduce){w.textContent="Inspire en comptant jusqu'à 3… expire en comptant jusqu'à 4. Trois fois.";bt.push(setTimeout(goAsk,9000))}else cyc()}
+function goAsk(){bt.forEach(clearTimeout);bt=[];$("world").classList.add("dim");goAsk2()}
+$("skip").onclick=goAsk;
+let flow=[],hist=[];
+function goAsk2(){flow=[Q0];step=0;hist=[];ask()}
+$("qback").onclick=()=>{const h=hist.pop();if(!h)return;score=h.score;feel=h.feel;mode=h.mode;flow=h.flow;step=h.step;sPick();ask()};
+function ask(){const [q,w,opts]=flow[step];$("tq").textContent=q;
+ const total=mode==="kid"?3:(step===0?5:flow.length);
+ $("dots").innerHTML=Array.from({length:total},(_,i)=>`<i class="${i<=step?"on":""}"></i>`).join("");
+ const box=$("chips");box.textContent="";
+ opts.forEach(([label,val,extra])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=label;
+  b.onclick=()=>{b.classList.add("sel");sPick();burst(b,18);hist.push({score:{...score},feel,mode,flow:flow.slice(),step});
+   if(flow[step]===Q0){mode=val;flow=[Q0].concat(val==="kid"?QK:Q)}
+   else if(val==="SERIE"||val==="PROG"||val===null){if(val)for(const k in P){if(!P[k].kid&&(val==="SERIE")===!!P[k].s)score[k]=(score[k]||0)+w}}
+   else{val.forEach((k,j)=>score[k]=(score[k]||0)+(j?w*.6:w));if(extra&&!feel)feel=extra}
+   setTimeout(()=>{step++;step<flow.length?ask():result()},reduce?0:500)};box.appendChild(b)});
+ $("qback").hidden=true;document.querySelector(".swipehint").hidden=!hist.length;show("sq")}
+const tz=$("teaser");let rank=[],ri=0;
+function result(){
+ const kid=mode==="kid",gift=mode==="offrir";
+ rank=Object.keys(P).filter(k=>!!P[k].kid===kid).sort((a,b)=>(score[b]||0)-(score[a]||0));ri=0;
+ const key=rank[0],p=P[key];
+ $("hello").textContent=kid?"Le message que tu as besoin d'entendre aujourd'hui":gift?"Pour la personne que tu aimes":"Le message que tu as besoin d'entendre aujourd'hui";
+ $("tr").textContent=gift?p.hook:(feel||p.msg);$("tr2").textContent=gift||!feel?"":p.msg;
+ $("sayLab").textContent=kid?"La phrase à lui offrir, ce soir":gift?"Les mots à écrire sur sa carte":"Ton mantra";$("sayHint").textContent=kid?"Murmure-la-lui au coucher.":gift?"Ils l'accompagneront dans son voyage.":"Répète-le à voix haute, trois fois.";$("toM2").textContent=kid?"Découvrir la phrase à lui offrir":gift?"Découvrir les mots à lui écrire":"Découvrir mon mantra";
+ $("say").textContent="« "+p.say+" »";
+ $("ritLab").textContent=kid?"Votre petit rituel, ensemble":gift?"Ton petit rituel, avant d'offrir":"Ton petit rituel d'aujourd'hui";
+ $("reveal").textContent=kid?"Quel monde est fait pour ton enfant ? ✨":gift?"Quel monde lui offrir ? ✨":"Quel voyage ton âme veut-elle que tu découvres ? ✨";
+ const rb=$("ritual");rb.textContent="";["m1","m2","m3"].forEach((m,i)=>$(m).classList.toggle("on",i===0));$("reward").textContent="";$("reveal").classList.remove("lit");
+ let done=0;p.r.forEach(t=>{const l=document.createElement("label"),c=document.createElement("input"),s=document.createElement("span");c.type="checkbox";s.textContent=t;
+  c.onchange=()=>{l.classList.toggle("done",c.checked);done+=c.checked?1:-1;if(c.checked){sPick();burst(c,14)}
+   if(done===p.r.length){$("reward").textContent="Tu sens ? Quelque chose s'est déjà ouvert en toi. Une porte t'attend.";sReward();$("reveal").classList.add("lit");burst($("reveal"),50);
+    setTimeout(()=>$("reveal").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"}),600)}else $("reward").textContent=""};
+  l.append(c,s);rb.appendChild(l)});
+ show("sr");sReward();burst($("tr"),50)}
+$("toM2").onclick=()=>{sReward();$("m1").classList.remove("on");$("m2").classList.add("on");$("sr").scrollTop=0;setTimeout(()=>burst($("gift"),24),500)};
+$("toM3").onclick=()=>{sPick();$("m2").classList.remove("on");$("m3").classList.add("on");$("sr").scrollTop=0};
+function enterWorld(key,first){const p=P[key],w=$("world"),uf=$("ufond");
+ if(!reduce){$("flash").classList.remove("go");void $("flash").offsetWidth;$("flash").classList.add("go")}
+ setTimeout(()=>{uf.style.backgroundImage=`url(f/${key}.jpg)`;w.classList.add("uni");theme=TH[p.th]||TH.default;parts=parts.filter(q=>q.l<150);
+  const gift=mode==="offrir";
+  $("orbImg").src="c/"+key+".jpg";$("orbImg").alt=p.n;
+  $("pKind").textContent=p.k;$("pName").textContent=p.n;$("pHook").textContent=p.hook;$("pTag").textContent=p.tag;
+  $("pGo").href=p.url||"https://univers.lamagiedalessa.com/"+key+"/";$("pGo").textContent=gift?"Découvrir le voyage à offrir":"Découvrir le voyage que mon âme veut vivre";
+  tz.pause();tz.removeAttribute("src");$("play").textContent="▶";$("prog").style.width="0";$("player").hidden=!p.t;if(p.t)tz.src="t/"+key+".mp3";
+  const live=new Date()<new Date(OFFRE.fin)&&OFFRE.code;$("offerBtn").hidden=!live||p.nooffer;$("offer").hidden=true;
+  $("offerTxt").textContent=OFFRE.texte;$("code").textContent=OFFRE.code;
+  $("orb").classList.remove("pop");void $("orb").offsetWidth;$("orb").classList.add("pop");
+  show("sw");if(!reduce)setTimeout(()=>burst($("orb"),70),300)},reduce?0:first?500:250)}
+$("reveal").onclick=()=>{sDoor();enterWorld(rank[0],true)};
+$("other").onclick=()=>{const n=Math.min(rank.filter(k=>(score[k]||0)>0).length||rank.length,6);ri=(ri+1)%Math.max(n,2);sPick();enterWorld(rank[ri])};
+$("back").onclick=()=>{tz.pause();$("world").classList.remove("uni");theme=TH.default;show("sr");["m1","m2","m3"].forEach((m,i)=>$(m).classList.toggle("on",i===2))};
+$("play").onclick=()=>{if(tz.paused){tz.play().then(()=>{duck(true);$("play").textContent="❚❚"}).catch(()=>{})}else{tz.pause()}};
+tz.onpause=()=>{duck(false);$("play").textContent="▶"};tz.onended=()=>{duck(false);$("play").textContent="▶"};
+tz.ontimeupdate=()=>{if(tz.duration)$("prog").style.width=(100*tz.currentTime/tz.duration)+"%"};
+$("offerBtn").onclick=()=>{$("offer").hidden=false;$("offerBtn").hidden=true;burst($("offer"),30);sPick()};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(OFFRE.code);$("copy").textContent="✓ Code copié"}catch(_){const r=document.createRange();r.selectNodeContents($("code"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("copy").textContent="Code sélectionné : copie-le"}};
+/* glisser sur le côté : on revient à l'écran d'avant */
+function cur(){const o=document.querySelector(".scene.on");return o?o.id:""}
+let introT=null;
+function intro(){$("e1").classList.add("on");$("e2").classList.remove("on");show("s2");clearTimeout(introT);introT=setTimeout(pause2,reduce?1500:4200)}
+function pause2(){clearTimeout(introT);if(!$("e1").classList.contains("on"))return;$("e1").classList.remove("on");$("e2").classList.add("on");$("shade").classList.add("on")}
+$("e1").onclick=pause2;
+function goBack(){const id=cur();
+ if(id==="sq"){if(hist.length)$("qback").onclick();else{$("world").classList.remove("dim");show("s2");$("e1").classList.remove("on");$("e2").classList.add("on");$("shade").classList.add("on")}}
+ else if(id==="sr"){const st=["m1","m2","m3"].findIndex(m=>$(m).classList.contains("on"));
+  if(st>0){$("m"+(st+1)).classList.remove("on");$("m"+st).classList.add("on");$("sr").scrollTop=0}
+  else if(hist.length){$("world").classList.add("dim");$("qback").onclick()}}
+ else if(id==="sw")$("back").onclick();
+ else if(id==="sb"){bt.forEach(clearTimeout);bt=[];show("s2");$("e1").classList.remove("on");$("e2").classList.add("on");$("shade").classList.add("on")}}
+let sx=0,sy=0,st0=0;
+addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st0=Date.now()},{passive:true});
+addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+ if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-st0<800)goBack()},{passive:true});
+const MOS=[["Séries de Fiction audio immersive®",k=>P[k].s&&!P[k].kid],["Programmes et voyages intérieurs",k=>!P[k].s&&!P[k].kid],["Pour les enfants et la famille",k=>P[k].kid]];
+function buildMos(){const g=$("mosGrid");if(g.childElementCount)return;MOS.forEach(([t,f])=>{const ks=Object.keys(P).filter(f);if(!ks.length)return;const h=document.createElement("h3");h.textContent=t;g.appendChild(h);const d=document.createElement("div");d.className="mgrid";
+ ks.forEach(k=>{const b=document.createElement("button");b.type="button";b.className="tile";const i=document.createElement("img");i.src="c/"+k+".jpg";i.alt="";i.loading="lazy";const sp=document.createElement("span");sp.textContent=P[k].n;b.append(i,sp);b.onclick=()=>{$("mosaic").hidden=true;sPick();enterWorld(k)};d.appendChild(b)});g.appendChild(d)})}
+$("allBtn").onclick=()=>{sPick();buildMos();$("mosaic").hidden=false;$("mosaic").scrollTop=0};
+$("mosClose").onclick=()=>{$("mosaic").hidden=true};
+$("restart").onclick=()=>{$("again").onclick()};
+$("keep").onclick=()=>{sPick();const c=document.createElement("canvas"),W=1080,H=1350;c.width=W;c.height=H;const x=c.getContext("2d");
+ const g=x.createRadialGradient(W/2,0,50,W/2,H/2,H);g.addColorStop(0,"#3a1d5c");g.addColorStop(1,"#07060a");x.fillStyle=g;x.fillRect(0,0,W,H);
+ const wrap=(t,f,y,lh,col)=>{x.font=f;x.fillStyle=col;x.textAlign="center";const ws=t.split(" ");let l="",ys=y;ws.forEach(w=>{const tt=l?l+" "+w:w;if(x.measureText(tt).width>W-200){x.fillText(l,W/2,ys);ys+=lh;l=w}else l=tt});if(l){x.fillText(l,W/2,ys);ys+=lh}return ys};
+ x.fillStyle="#e9c98f";x.font="500 28px Jost, sans-serif";x.textAlign="center";x.fillText("LE MESSAGE DE MON ÂME",W/2,200);
+ let y=wrap($("tr").textContent,"56px GC, Georgia, serif",330,72,"#fff6e6");
+ if($("tr2").textContent)y=wrap($("tr2").textContent,"italic 300 38px Jost, sans-serif",y+50,54,"#f3e3ff");
+ x.fillStyle="#e9c98f";x.font="500 26px Jost, sans-serif";x.fillText("MON MANTRA",W/2,y+90);
+ y=wrap("« "+$("say").textContent+" »","48px GC, Georgia, serif",y+160,62,"#e9c98f");
+ x.font="400 26px Jost, sans-serif";x.fillStyle="rgba(255,246,230,.6)";x.fillText("La magie d'Alessa · univers.lamagiedalessa.com/portail",W/2,H-80);
+ c.toBlob(async b=>{const f=new File([b],"mon-message.png",{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Le message de mon âme"});return}}catch(_){}
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="mon-message.png";a.click()},"image/png")};
+$("msgBtn").onclick=()=>{sPick();window.open("https://vivant.gardiendelaterre.com/la-magie-dalessa","_blank","noopener")};
+$("mclose").onclick=()=>{$("modal").hidden=true};$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").hidden=true};
+$("again").onclick=()=>{tz.pause();$("world").classList.remove("dim","uni");theme=TH.default;intro()};
+}
+</script>
+</body>
+</html>
