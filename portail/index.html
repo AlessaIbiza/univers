@@ -326,7 +326,7 @@ button{font-family:inherit}
  <a class="hint" href="https://vivant.gardiendelaterre.com/forms/messages-alessa?tagIds=0fb895bc-01b5-4149-8208-e85d2d5f8f38" target="_blank" rel="noopener">Le formulaire ne s'affiche pas ? Ouvre-le ici</a></div></div>
 <div class="mosaic" id="mosaic" hidden><div class="mhead"><p class="gc">Tous mes mondes</p><button class="mclose" id="mosClose" type="button" aria-label="Fermer">×</button></div><div id="mosGrid"></div></div>
 <audio id="teaser" preload="none"></audio>
-<audio id="aVoice" src="s/voix-entree.mp3?v=2" preload="auto"></audio><audio id="aAmb" src="s/amb.mp3" loop preload="auto"></audio><audio id="aDoor" src="s/door.mp3" preload="auto"></audio><audio id="aPick" src="s/pick.mp3" preload="auto"></audio><audio id="aRew" src="s/reward.mp3" preload="auto"></audio>
+<audio id="aVoice" src="s/voix-entree.mp3?v=3" preload="auto"></audio><audio id="aAmb" src="s/amb.mp3" loop preload="auto"></audio><audio id="aDoor" src="s/door.mp3" preload="auto"></audio><audio id="aPick" src="s/pick.mp3" preload="auto"></audio><audio id="aRew" src="s/reward.mp3" preload="auto"></audio>
 
 <script>
 {
@@ -437,7 +437,7 @@ function flyTunnel(dur,done){if(!TN){done();return}const T=TN,t0=performance.now
   T.r.render(T.sc,T.cam);if(k<1)requestAnimationFrame(f)})(t0)}
 buildTunnel();
 $("enter").onclick=()=>{audioStart();sDoor();const w=$("world");$("s1").classList.remove("on");
- try{const vo=$("aVoice");if(!muted)vo.volume=1;vo.play().then(()=>{amb.volume=.2;vo.onended=()=>{amb.volume=.6}}).catch(()=>{})}catch(_){}
+ try{const vo=$("aVoice");vo.muted=true;vo.play().then(()=>{vo.pause();vo.currentTime=0;vo.muted=false}).catch(()=>{vo.muted=false})}catch(_){}
  const arrive=()=>{w.classList.remove("pre");w.classList.add("in","arrived","emerge");if(!reduce)sand();
   setTimeout(()=>{w.classList.remove("emerge");intro()},reduce?0:2400)};
  if(reduce||!TN){arrive();return}
@@ -509,7 +509,8 @@ $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(OFFRE.code);
 /* glisser sur le côté : on revient à l'écran d'avant */
 function cur(){const o=document.querySelector(".scene.on");return o?o.id:""}
 let introT=null;
-function intro(){$("e1").classList.add("on");$("e2").classList.remove("on");show("s2");clearTimeout(introT);introT=setTimeout(pause2,reduce?1500:4200)}
+let voDone=false;function voice(){if(voDone||muted)return;voDone=true;try{const vo=$("aVoice");vo.muted=false;vo.currentTime=0;vo.volume=1;vo.play().then(()=>{amb.volume=.2;vo.onended=()=>{amb.volume=.6}}).catch(()=>{})}catch(_){}}
+function intro(){$("e1").classList.add("on");voice();$("e2").classList.remove("on");show("s2");clearTimeout(introT);introT=setTimeout(pause2,reduce?1500:4200)}
 function pause2(){clearTimeout(introT);if(!$("e1").classList.contains("on"))return;$("e1").classList.remove("on");$("e2").classList.add("on");$("shade").classList.add("on")}
 $("e1").onclick=pause2;
 function goBack(){const id=cur();
