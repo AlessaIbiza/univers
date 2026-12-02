@@ -25,7 +25,7 @@ h1,h2,h3{font-family:var(--t);font-weight:300;margin:0;line-height:1.08;letter-s
 h1{font-size:clamp(30px,8.4vw,44px);color:var(--gold2);text-align:center;margin-top:12px}
 .sous{font-family:var(--t);color:var(--gold);text-align:center;letter-spacing:.2em;font-size:15px;margin:12px 0 0;display:flex;align-items:center;gap:12px;justify-content:center}
 .sous::before,.sous::after{content:"";height:1px;width:42px;background:var(--gold);opacity:.7}
-.mantra{margin:26px auto 0;max-width:30ch;text-align:center;font-family:var(--t);font-size:21px;line-height:1.35;color:var(--ink);padding:18px 16px;border-top:1px solid #e9bf7440;border-bottom:1px solid #e9bf7440}
+.mantra{margin:18px auto 6px;max-width:30ch;text-align:center;font-family:var(--t);font-size:21px;line-height:1.35;color:var(--ink);padding:18px 16px;border-top:1px solid #e9bf7440;border-bottom:1px solid #e9bf7440}
 .mantra small{display:block;font-family:var(--b);font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:8px}
 /* entrée */
 #gate{margin-top:30px;background:linear-gradient(160deg,#241640,#140c22);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
@@ -45,7 +45,16 @@ h1{font-size:clamp(30px,8.4vw,44px);color:var(--gold2);text-align:center;margin-
 .progt{font-size:13px;color:var(--muted);text-align:center;margin:0}
 .depart{margin:18px 0 0;text-align:center;font-size:14.5px;color:var(--gold2)}
 /* étapes */
-.etapes{display:flex;flex-direction:column;gap:16px;margin-top:22px}
+.etapes{display:flex;flex-direction:column;gap:0;margin-top:18px}
+.jb{font-size:30px;color:var(--gold2);text-align:center;margin-top:34px}
+.jbs{text-align:center;color:var(--muted);margin:6px 0 0;font-style:italic;font-family:Georgia,serif}
+.trace{height:54px;position:relative;display:flex;justify-content:center;align-items:center}
+.trace::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dotted #e9bf7455}
+.trace i{position:relative;font-style:normal;font-size:16px;color:#e9bf7466;background:var(--nuit);padding:4px;border-radius:50%}
+.trace.on::before{border-left-color:var(--gold)}
+.trace.on i{color:var(--gold2);text-shadow:0 0 14px #f3cf86}
+.lu{font-family:Georgia,serif;font-style:italic;font-size:15.5px;color:#eadcc5;background:#f6dfae0d;border-left:2px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 12px}
+.lu .jd{display:block;font-style:normal;font-family:var(--b);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .et{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
 .et .img{position:relative;height:190px;background-size:cover;background-position:center}
 .et .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#1a1028 98%)}
@@ -126,7 +135,6 @@ h1{font-size:clamp(30px,8.4vw,44px);color:var(--gold2);text-align:center;margin-
  <p class="k">Les voyages intérieurs d'Alessa</p>
  <h1>Je reprends<br>le pouvoir<br>sur ma vie</h1>
  <p class="sous">LE PARCOURS 2027</p>
- <p class="mantra"><small>MON MANTRA</small>Ici commence<br>le premier jour<br>du reste de ma vie.</p>
 
  <form id="gate" autocomplete="on">
   <p>Bienvenue dans ton voyage. Entre l'e-mail de ta commande : tes cinq univers s'ouvrent tous ici, d'un coup.</p>
@@ -150,6 +158,10 @@ h1{font-size:clamp(30px,8.4vw,44px);color:var(--gold2);text-align:center;margin-
     <li><b>Tu avances à ton rythme.</b> Quand tu as fini une étape, touche « J'ai terminé cette étape » : la suivante s'ouvre.</li>
    </ol>
   </details>
+  <h2 class="jb">Mon journal de bord</h2>
+  <p class="jbs">Cinq étapes. Un seul chemin. Le tien.</p>
+  <p class="mantra"><small>MON MANTRA</small>Ici commence<br>le premier jour<br>du reste de ma vie.</p>
+
   <div class="prog" id="prog"></div>
   <p class="progt" id="progt"></p>
   <p class="depart" id="depart"></p>
@@ -210,6 +222,7 @@ const MESSAGES=[
 "Cette année, tu ne la subis pas. Tu la crées."
 ];
 const AVIS="https://vivant.gardiendelaterre.com/forms/OJ65qQmDTE";
+const R=['I','II','III','IV','V'];
 const E=[
  {slug:"karma-serie",nom:"Karma, la série",titre:"Je libère mon passé",quand:"15 → 21 déc.",duree:"7 jours",
   msg:"On commence par faire de la place. Pendant 7 jours, tu regardes en face ce qui se répète dans ta vie, et tu le laisses partir. Un épisode par jour, au casque, dans un moment rien qu'à toi. La libération se termine le 21 décembre, au solstice.",
@@ -217,9 +230,9 @@ const E=[
  {slug:"lilith",nom:"Lilith",titre:"Je rallume mon feu",quand:"De Noël au Nouvel An",duree:"7 jours",
   msg:"Tu es prête à reprendre ton feu ? Lilith, c'est le souffle de vie, le vrai pouvoir de création qui est en toi. Sept épisodes pour te souvenir de qui tu es, et entrer dans la nouvelle année debout.",
   q:"Qu'est-ce qui s'est rallumé en toi ?"},
- {slug:"l-appel-des-gardiens",nom:"L'Appel des Gardiens",titre:"Je plante mes nouvelles graines",quand:"Janvier",duree:"30 jours",
-  msg:"Trente jours pour retrouver le sens de ta vie et bâtir ta nouvelle année. Avant de commencer, rejoins le cercle des Gardiens : c'est là que je te donne rendez-vous chaque mois, en live. Et si tu ne peux pas suivre tous les jours, ce n'est pas grave, tu avances à ton rythme.",
-  q:"Quelle graine as-tu plantée ?",groupe:true},
+ {slug:"l-appel-des-gardiens",nom:"L'Appel des Gardiens",titre:"Je me souviens de qui je suis",quand:"Janvier",duree:"30 jours",
+  msg:"Trente jours pour te souvenir de qui tu es, et de pourquoi ton âme est là. Le sens de ta vie, tu vas le retrouver. Avant de commencer, rejoins le cercle des Gardiens : c'est là que je te donne rendez-vous chaque mois, en live. Et si tu ne peux pas suivre tous les jours, ce n'est pas grave, tu avances à ton rythme.",
+  q:"Qu'as-tu retrouvé de toi ?",groupe:true},
  {slug:"miracle",nom:"Miracle",titre:"Je réactive la magie",quand:"Février",duree:"28 jours",
   msg:"C'est le mois de la magie qui commence. Vingt-huit jours pour voir les miracles qui sont déjà là, et en laisser entrer de nouveaux dans ta vie.",
   q:"Quel miracle as-tu remarqué ?"},
@@ -240,21 +253,21 @@ function rendre(){
  const n=E.filter((e,i)=>st[i]&&st[i].fait).length;
  const cur=E.findIndex((e,i)=>!(st[i]&&st[i].fait));
  $("prog").innerHTML=E.map((e,i)=>'<i class="'+(i<n?"f":i===cur?"c":"")+'"></i>').join("");
- $("progt").textContent=n===E.length?"Les 5 étapes sont faites":"Étape "+(cur+1)+" sur 5 · "+E[cur].titre;
+ $("progt").textContent=n===E.length?"Ton journal de bord est complet":"Étape "+R[cur]+" sur V · "+E[cur].titre;
  const j=Math.ceil((DEPART-new Date())/864e5);
  $("depart").textContent=j>0?"✨ Départ collectif dans "+j+(j>1?" jours":" jour")+", le 15 décembre. Tu peux déjà commencer.":"";
  E.forEach((e,i)=>{
   const s=st[i]||{},fait=!!s.fait,ouvert=i===0||(st[i-1]&&st[i-1].fait)||s.ouvert;
   const c=document.createElement("article");
   c.className="et"+(fait?" fait":"")+(!fait&&!ouvert?" lock":"")+(i===cur?" cur":"");
-  c.innerHTML='<div class="img" style="background-image:url('+IMG(e.slug)+')"></div><span class="num">'+(fait?"✓":i+1)+'</span><span class="quand">'+e.quand+'</span>'+
+  c.innerHTML='<div class="img" style="background-image:url('+IMG(e.slug)+')"></div><span class="num">'+(fait?"✓":R[i])+'</span><span class="quand">'+e.quand+'</span>'+
    '<div class="corps"><p class="nom">'+e.nom+' · '+e.duree+'</p><h2>'+e.titre+'</h2>'+
    '<p class="verrouille">S\'ouvre quand tu as terminé l\'étape '+i+'. <button class="lien" data-o="'+i+'">L\'ouvrir quand même</button></p>'+
    '<p class="msg"></p><div class="act"></div></div>';
   c.querySelector(".msg").textContent=e.msg;
   const mys=!fait&&(!ouvert||!s.vu);
   if(mys){c.classList.add("mys");c.querySelector(".img").style.backgroundImage="url(v/"+e.slug+".jpg)";const m=document.createElement("div");m.className="myst";
-   m.innerHTML='<p class="k">Étape '+(i+1)+' · '+e.quand+'</p><h2></h2>'+(ouvert?'<span class="cta">✨ Touche pour découvrir ton univers</span>':'<span class="cta off">🔒 S\'ouvre quand l\'étape '+i+' est terminée</span><button class="lien" data-o="'+i+'">L\'ouvrir quand même</button>');
+   m.innerHTML='<p class="k">✦ Étape '+R[i]+' · '+e.quand+'</p><h2></h2>'+(ouvert?'<span class="cta">✨ Touche pour découvrir ton univers</span>':'<span class="cta off">🔒 S\'ouvre quand l\'étape '+R[i-1]+' est terminée</span><button class="lien" data-o="'+i+'">L\'ouvrir quand même</button>');
    m.querySelector("h2").textContent=e.titre;c.appendChild(m);
    if(ouvert){c.tabIndex=0;c.setAttribute("role","button");c.onclick=()=>{if(c.classList.contains("dissout"))return;son("aDoor");c.classList.add("dissout");setTimeout(()=>{st[i]=Object.assign(st[i]||{},{vu:true});save();rendre();const el=document.querySelectorAll(".et")[i];if(el){el.classList.add("revele");el.scrollIntoView({behavior:"smooth",block:"start"})}},1300)}}
   }
@@ -264,7 +277,7 @@ function rendre(){
   const corps=c.querySelector(".corps");
   if(fait){
    const b=document.createElement("p");b.innerHTML='<span class="badge">Étape faite</span> '+"★".repeat(s.note||0);corps.appendChild(b);
-   if(s.mot){const m=document.createElement("p");m.className="lu";m.textContent=s.mot;corps.appendChild(m)}
+   if(s.mot){const m=document.createElement("p");m.className="lu";const d=s.le?new Date(s.le).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):"";m.innerHTML='<span class="jd">📜 Mon journal'+(d?" · "+d:"")+'</span>';m.appendChild(document.createTextNode(s.mot));corps.appendChild(m)}
    const ev=document.createElement("p");ev.className="envoi";const eb=document.createElement("a");eb.className="btn ghost";eb.href="#";eb.textContent="💌 Envoyer mon ressenti à Stéphanie";
    eb.onclick=async x=>{x.preventDefault();try{await navigator.clipboard.writeText(s.mot||"")}catch(_){}const m=lg("parcours_email")||"";window.open(AVIS+(m?"?email="+encodeURIComponent(m):""),"_blank","noopener");eb.textContent="✓ Ton texte est copié : colle-le dans le formulaire"};
    ev.appendChild(eb);corps.appendChild(ev);
@@ -277,9 +290,10 @@ function rendre(){
    sb.forEach(x=>x.onclick=()=>{note=+x.dataset.k;pn()});
    f.querySelector("textarea").value=s.mot||"";
    t.onclick=()=>{f.hidden=!f.hidden;if(!f.hidden)f.querySelector("textarea").focus()};
-   f.querySelector(".btn").onclick=()=>{st[i]=Object.assign(st[i]||{},{fait:true,vu:true,note,mot:f.querySelector("textarea").value.trim()});save();son("aRew");rendre();const nx=document.querySelectorAll(".et")[i+1];if(nx)setTimeout(()=>nx.scrollIntoView({behavior:"smooth",block:"start"}),120)};
+   f.querySelector(".btn").onclick=()=>{st[i]=Object.assign(st[i]||{},{fait:true,vu:true,le:new Date().toISOString(),note,mot:f.querySelector("textarea").value.trim()});save();son("aRew");rendre();const nx=document.querySelectorAll(".et")[i+1];if(nx)setTimeout(()=>nx.scrollIntoView({behavior:"smooth",block:"start"}),120)};
    corps.appendChild(f);
   }
+  if(i){const t=document.createElement("div");t.className="trace"+(st[i-1]&&st[i-1].fait?" on":"");t.innerHTML="<i>✦</i>";box.appendChild(t)}
   box.appendChild(c);
  });
  box.querySelectorAll("[data-o]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const i=+b.dataset.o;st[i]=Object.assign(st[i]||{},{ouvert:true});save();rendre()});
