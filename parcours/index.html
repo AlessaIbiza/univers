@@ -112,12 +112,12 @@ h1{font-size:clamp(30px,8.4vw,44px);color:var(--gold2);text-align:center;margin-
 .fin h2{font-size:30px;color:var(--gold2)}
 .mot{margin-top:24px;color:var(--muted);font-size:14.5px;text-align:center;line-height:1.6}
 .mot b{color:var(--gold2);font-weight:600}
-.ame{margin-top:26px;text-align:center;padding:22px 18px;border-radius:22px;background:radial-gradient(400px 200px at 50% 0%,#5a3a1866,transparent 70%),#170e26;border:1px solid #e9bf7466}
+.ame{margin-top:18px;text-align:center;padding:22px 18px;border-radius:22px;background:radial-gradient(400px 200px at 50% 0%,#5a3a1866,transparent 70%),#170e26;border:1px solid #e9bf7466}
 .ame .sub2{color:var(--muted);margin:10px 0 14px;font-size:15px}
 .ame .msgAme{font-family:var(--t);font-size:23px;line-height:1.35;color:var(--gold2);margin:14px 0 4px;animation:apparait 2.2s ease both}
 .ame .msgAme+small{color:var(--muted);font-size:12.5px}
 @keyframes apparait{from{opacity:0;filter:blur(8px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
-.avant{margin-top:16px;background:#ffffff0a;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.avant{margin-top:26px;background:#ffffff0a;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
 .avant summary{cursor:pointer;font-family:var(--t);font-size:19px;color:var(--gold2);list-style:none}
 .avant summary::-webkit-details-marker{display:none}
 .avant ol{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;color:#e8dccb}
@@ -144,10 +144,6 @@ h1{font-size:clamp(30px,8.4vw,44px);color:var(--gold2);text-align:center;margin-
  </form>
 
  <div id="app">
-  <div class="ame" id="ame">
-   <p class="k" style="color:var(--gold)">Ton âme a un message pour toi</p>
-   <div id="ameIn"><p class="sub2">Pour ce voyage, un seul message t'est destiné. Tu ne le recevras qu'une fois.</p><button class="btn" type="button" id="ameBtn">✨ Recevoir mon message</button></div>
-  </div>
   <details class="avant" id="avant">
    <summary>✨ Avant de démarrer</summary>
    <ol>
@@ -158,6 +154,10 @@ h1{font-size:clamp(30px,8.4vw,44px);color:var(--gold2);text-align:center;margin-
     <li><b>Tu avances à ton rythme.</b> Quand tu as fini une étape, touche « J'ai terminé cette étape » : la suivante s'ouvre.</li>
    </ol>
   </details>
+  <div class="ame" id="ame">
+   <p class="k" style="color:var(--gold)">Ton âme a un message pour toi</p>
+   <div id="ameIn"><p class="sub2">Pour ce voyage, un seul message t'est destiné. Tu ne le recevras qu'une fois.</p><button class="btn" type="button" id="ameBtn">✨ Recevoir mon message</button></div>
+  </div>
   <h2 class="jb">Mon journal de bord</h2>
   <p class="jbs">Cinq étapes. Un seul chemin. Le tien.</p>
   <p class="mantra"><small>MON MANTRA</small>Ici commence<br>le premier jour<br>du reste de ma vie.</p>
