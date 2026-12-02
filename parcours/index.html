@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Je reprends le pouvoir sur ma vie · Le parcours 2027</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0816">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mon parcours">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:"GC";src:url("/fonts/grandcentral.woff") format("woff");font-display:swap}
+:root{color-scheme:dark;--nuit:#0d0816;--card:#1a1028;--line:#3b2a55;--ink:#f7eee0;--muted:#c3b4d3;--gold:#e9bf74;--gold2:#f6dfae;--fire:#f08a3c;
+ --t:"GC",Georgia,serif;--b:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--nuit);color:var(--ink);font:16px/1.55 var(--b);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 520px at 75% -8%,#5a3318 0%,transparent 62%),radial-gradient(700px 600px at -10% 40%,#2c1850 0%,transparent 60%),radial-gradient(600px 500px at 110% 90%,#3a1d10 0%,transparent 60%),var(--nuit)}
+.w{max-width:640px;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(60px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--t);font-weight:300;margin:0;line-height:1.08;letter-spacing:.02em}
+.k{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-align:center;margin:0}
+h1{font-size:clamp(30px,8.4vw,44px);color:var(--gold2);text-align:center;margin-top:12px}
+.sous{font-family:var(--t);color:var(--gold);text-align:center;letter-spacing:.2em;font-size:15px;margin:12px 0 0;display:flex;align-items:center;gap:12px;justify-content:center}
+.sous::before,.sous::after{content:"";height:1px;width:42px;background:var(--gold);opacity:.7}
+.mantra{margin:26px auto 0;max-width:30ch;text-align:center;font-family:var(--t);font-size:21px;line-height:1.35;color:var(--ink);padding:18px 16px;border-top:1px solid #e9bf7440;border-bottom:1px solid #e9bf7440}
+.mantra small{display:block;font-family:var(--b);font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:8px}
+/* entrée */
+#gate{margin-top:30px;background:linear-gradient(160deg,#241640,#140c22);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+#gate p{margin:0;color:var(--muted)}
+#gate input{font:17px var(--b);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#0d0816;color:var(--ink);width:100%}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;font:600 16px var(--b);padding:14px 22px;border-radius:999px;border:0;background:linear-gradient(135deg,#f3cf86,#d99a45);color:#2a1606;text-decoration:none;cursor:pointer;box-shadow:0 8px 28px -10px #e9a64a}
+.btn.ghost{background:none;border:1px solid var(--gold);color:var(--gold);box-shadow:none}
+.btn[disabled]{opacity:.6}
+#err{color:#ffb39b;font-size:14px;min-height:1em}
+#app{display:none}#app.on{display:block}
+/* progression */
+.prog{margin:28px 0 6px;display:flex;gap:6px}
+.prog i{flex:1;height:5px;border-radius:9px;background:#ffffff1c;overflow:hidden;position:relative}
+.prog i.f{background:linear-gradient(90deg,#f3cf86,#f08a3c)}
+.prog i.c::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,#f3cf86,#f08a3c);animation:pulse 2.4s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.4}to{opacity:1}}
+.progt{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.depart{margin:18px 0 0;text-align:center;font-size:14.5px;color:var(--gold2)}
+/* étapes */
+.etapes{display:flex;flex-direction:column;gap:16px;margin-top:22px}
+.et{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.et .img{position:relative;height:190px;background-size:cover;background-position:center}
+.et .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#1a1028 98%)}
+.et .num{position:absolute;left:16px;top:14px;z-index:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#0d0816cc;border:1px solid var(--gold);font-family:var(--t);font-size:20px;color:var(--gold)}
+.et .quand{position:absolute;right:14px;top:16px;z-index:1;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:#0d0816cc;padding:5px 10px;border-radius:999px;color:var(--fire);font-weight:700}
+.et .corps{padding:0 18px 20px;margin-top:-34px;position:relative;z-index:1;display:flex;flex-direction:column;gap:10px}
+.et h2{font-size:28px;color:var(--gold2)}
+.et .nom{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0}
+.et p{margin:0}
+.et .msg{color:#e8dccb}
+.et .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.et.lock{opacity:.55}
+.et.lock .img{filter:grayscale(.6) brightness(.55)}
+.et.lock .corps .msg,.et.lock .act{display:none}
+.et .verrouille{display:none;font-size:14px;color:var(--muted)}
+.et.lock .verrouille{display:block}
+.et.fait .num{background:linear-gradient(135deg,#f3cf86,#d99a45);color:#2a1606}
+.et.cur{border-color:var(--gold);box-shadow:0 0 0 1px #e9bf7466,0 18px 50px -24px #f0a050}
+.badge{display:inline-block;font-size:12px;color:#2a1606;background:var(--gold);border-radius:999px;padding:3px 10px;font-weight:700}
+.note{background:#0d0816;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.note[hidden]{display:none}
+.note label{font-size:14px;color:var(--gold2)}
+.stars{display:flex;gap:6px}
+.stars button{background:none;border:0;font-size:28px;line-height:1;color:#ffffff30;cursor:pointer;padding:2px}
+.stars button.on{color:var(--gold)}
+.note textarea{font:16px/1.45 var(--b);color:var(--ink);background:#150d22;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:90px;resize:vertical;width:100%}
+.lu{font-size:14px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px;white-space:pre-wrap}
+.cadeau{margin-top:16px;border:1px dashed var(--gold);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;background:#e9bf740d}
+.cadeau h3{font-size:22px;color:var(--gold2)}
+.fin{text-align:center;padding:26px 18px;border-radius:22px;background:linear-gradient(160deg,#3a2210,#1a1028);border:1px solid var(--gold);display:none}
+.fin.on{display:block}
+.cadeau .cad-open{display:none}.cadeau.on .cad-open{display:flex;flex-direction:column;gap:8px}.cadeau.on .cad-lock{display:none}
+.cadeau:not(.on){opacity:.6;filter:grayscale(.5)}
+.cadeau.on{border-style:solid;box-shadow:0 0 40px -12px #f0a050}
+.fin h2{font-size:30px;color:var(--gold2)}
+.mot{margin-top:24px;color:var(--muted);font-size:14.5px;text-align:center;line-height:1.6}
+.mot b{color:var(--gold2);font-weight:600}
+.ame{margin-top:26px;text-align:center;padding:22px 18px;border-radius:22px;background:radial-gradient(400px 200px at 50% 0%,#5a3a1866,transparent 70%),#170e26;border:1px solid #e9bf7466}
+.ame .sub2{color:var(--muted);margin:10px 0 14px;font-size:15px}
+.ame .msgAme{font-family:var(--t);font-size:23px;line-height:1.35;color:var(--gold2);margin:14px 0 4px;animation:apparait 2.2s ease both}
+.ame .msgAme+small{color:var(--muted);font-size:12.5px}
+@keyframes apparait{from{opacity:0;filter:blur(8px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+.avant{margin-top:16px;background:#ffffff0a;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.avant summary{cursor:pointer;font-family:var(--t);font-size:19px;color:var(--gold2);list-style:none}
+.avant summary::-webkit-details-marker{display:none}
+.avant ol{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;color:#e8dccb}
+.avant b{color:var(--gold2);font-weight:600}
+.envoi{margin-top:6px;font-size:14px;color:var(--muted)}
+.lien{background:none;border:0;color:var(--muted);text-decoration:underline;font:13px var(--b);cursor:pointer;padding:0}
+</style>
+</head>
+<body>
+<main class="w">
+ <p class="k">Les voyages intérieurs d'Alessa</p>
+ <h1>Je reprends<br>le pouvoir<br>sur ma vie</h1>
+ <p class="sous">LE PARCOURS 2027</p>
+ <p class="mantra"><small>MON MANTRA</small>Je reprends le pouvoir sur ma vie.<br>Tout part de moi.</p>
+
+ <form id="gate" autocomplete="on">
+  <p>Bienvenue dans ton voyage. Entre l'e-mail de ta commande : tes cinq univers s'ouvrent tous ici, d'un coup.</p>
+  <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="ton e-mail de commande" required>
+  <button class="btn" id="ok" type="submit">J'entre dans mon voyage</button>
+  <p id="err" aria-live="polite"></p>
+ </form>
+
+ <div id="app">
+  <div class="ame" id="ame">
+   <p class="k" style="color:var(--gold)">Ton âme a un message pour toi</p>
+   <div id="ameIn"><p class="sub2">Pour ce voyage, un seul message t'est destiné. Tu ne le recevras qu'une fois.</p><button class="btn" type="button" id="ameBtn">✨ Recevoir mon message</button></div>
+  </div>
+  <details class="avant" id="avant">
+   <summary>✨ Avant de démarrer</summary>
+   <ol>
+    <li id="instLi"><b>Garde ton voyage sur ton écran d'accueil.</b> <span id="inst"></span></li>
+    <li><b>Pour revenir ici depuis un univers,</b> touche « ← Mon parcours », tout en haut à gauche.</li>
+    <li><b>Écoute au casque,</b> un épisode par jour, dans un moment rien qu'à toi.</li>
+    <li><b>Pour écouter sans réseau,</b> touche « Garder » sur un épisode : il reste dans ton téléphone.</li>
+    <li><b>Tu avances à ton rythme.</b> Quand tu as fini une étape, touche « J'ai terminé cette étape » : la suivante s'ouvre.</li>
+   </ol>
+  </details>
+  <div class="prog" id="prog"></div>
+  <p class="progt" id="progt"></p>
+  <p class="depart" id="depart"></p>
+  <div class="etapes" id="etapes"></div>
+
+  <div class="fin" id="fin">
+   <p class="k" style="color:var(--gold)">Tu l'as fait</p>
+   <h2 style="margin-top:10px">Tu as repris le pouvoir sur ta vie</h2>
+   <p style="margin-top:12px;color:#e8dccb">Relis ton carnet de voyage, juste au-dessus, sous chaque étape : c'est ton histoire. Et 2027 est à toi.</p>
+  </div>
+
+
+  <div class="cadeau" id="cadeau">
+   <div class="cad-lock">
+    <p class="k" style="text-align:left;color:var(--gold)">🎁 Une surprise t'attend</p>
+    <h3>Un cadeau, à la fin de ton voyage</h3>
+    <p style="color:#e8dccb">Il s'ouvrira quand tu auras terminé tes cinq étapes. Quelqu'un t'attend.</p>
+   </div>
+   <div class="cad-open">
+    <p class="k" style="text-align:left;color:var(--gold)">🎁 Ton cadeau</p>
+    <h3>Georges, ton gardien, avec toi pour toujours</h3>
+    <p style="color:#e8dccb">Tu as fait tout ce chemin. Maintenant, quelqu'un va t'accompagner chaque jour, pour que tu n'oublies jamais qui tu es : Georges, ton gardien, avec ton univers Vivant, son voyage intérieur et le défi de 7 jours. Entre une fois ton e-mail de commande, puis garde Georges sur ton écran d'accueil, avec sa propre icône.</p>
+    <div><a class="btn" href="https://georges.gardiendelaterre.com/vivant/" target="_blank" rel="noopener">Ouvrir mon cadeau</a></div>
+   </div>
+  </div>
+  <p class="mot"><b>Prends ton temps.</b> Si tu ne peux pas suivre tous les jours, ce n'est pas grave : tu avances à ton rythme. L'important, c'est de suivre les étapes, pas à pas.<br>Je suis avec toi.<br>Stéphanie 🐾</p>
+ </div>
+</main>
+
+<script>
+const GROUPE=""; // lien du groupe WhatsApp des Gardiens
+const DEPART=new Date(2026,11,15);
+const PACK="parcours";
+const MESSAGES=[
+"Tu n'as plus besoin de te battre pour exister. Tu as juste besoin de revenir à toi.",
+"Ce qui se répète ne revient pas pour te punir. Il revient pour que tu le libères, enfin.",
+"Ton feu ne s'est jamais éteint. Il attendait que tu le regardes.",
+"Tu n'es pas en retard sur ta vie. Tu arrives exactement au bon moment.",
+"Ce que tu cherches dehors est déjà en toi. Ce voyage va te le rappeler.",
+"Tu as le droit de choisir ce que ton âme veut vivre. Tu n'as plus à attendre la permission.",
+"La douceur aussi est une force. Avance doucement, mais avance.",
+"Ce qui s'arrête fait de la place à ce qui commence. N'aie pas peur du vide.",
+"Tu es le héros de ton histoire. Personne d'autre ne peut écrire ta prochaine page.",
+"Ton intuition ne t'a jamais menti. Cette fois, tu vas l'écouter.",
+"Tu es plus vaste que tes blessures. Elles font partie de ton histoire, pas de ton destin.",
+"La magie n'a pas disparu de ta vie. Tu avais seulement arrêté de la regarder.",
+"Ce que tu sèmes en toi maintenant, tu le récolteras toute l'année.",
+"Tu peux lâcher ce que tu portes depuis trop longtemps. Ça n'a jamais été à toi de le porter.",
+"Ton cœur sait déjà. Ce voyage va juste lui laisser la parole.",
+"Tu n'as rien à prouver. Tu as tout à vivre.",
+"Le pouvoir que tu cherches, tu l'as toujours eu. Tu vas apprendre à t'en servir.",
+"Chaque fois que tu reviens à toi, le monde autour de toi change un peu.",
+"Ton âme t'a menée jusqu'ici pour une raison. Fais-lui confiance.",
+"Il n'y a pas de mauvais moment pour renaître. Il y a juste le moment où tu décides.",
+"Tu es reliée à tout ce qui vit. Tu n'as jamais été seule.",
+"Ta lumière ne dérange que ceux qui ont oublié la leur. Brille quand même.",
+"Ce que tu as traversé t'a préparée à ce qui t'attend.",
+"Cette année, tu ne la subis pas. Tu la crées."
+];
+const AVIS="https://vivant.gardiendelaterre.com/forms/OJ65qQmDTE";
+const E=[
+ {slug:"karma-serie",nom:"Karma, la série",titre:"Je me libère",quand:"15 → 21 déc.",duree:"7 jours",
+  msg:"On commence par faire de la place. Pendant 7 jours, tu regardes en face ce qui se répète dans ta vie, et tu le laisses partir. Un épisode par jour, au casque, dans un moment rien qu'à toi. La libération se termine le 21 décembre, au solstice.",
+  q:"Qu'est-ce que tu as laissé partir ?"},
+ {slug:"lilith",nom:"Lilith",titre:"Je rallume mon feu",quand:"De Noël au Nouvel An",duree:"7 jours",
+  msg:"Tu es prête à reprendre ton feu ? Lilith, c'est le souffle de vie, le vrai pouvoir de création qui est en toi. Sept épisodes pour te souvenir de qui tu es, et entrer dans la nouvelle année debout.",
+  q:"Qu'est-ce qui s'est rallumé en toi ?"},
+ {slug:"l-appel-des-gardiens",nom:"L'Appel des Gardiens",titre:"Je plante mes nouvelles graines",quand:"Janvier",duree:"30 jours",
+  msg:"Trente jours pour retrouver le sens de ta vie et bâtir ta nouvelle année. Avant de commencer, rejoins le cercle des Gardiens : c'est là que je te donne rendez-vous chaque mois, en live. Et si tu ne peux pas suivre tous les jours, ce n'est pas grave, tu avances à ton rythme.",
+  q:"Quelle graine as-tu plantée ?",groupe:true},
+ {slug:"miracle",nom:"Miracle",titre:"Je réactive la magie",quand:"Février",duree:"28 jours",
+  msg:"C'est le mois de la magie qui commence. Vingt-huit jours pour voir les miracles qui sont déjà là, et en laisser entrer de nouveaux dans ta vie.",
+  q:"Quel miracle as-tu remarqué ?"},
+ {slug:"ecrire-ton-futur",nom:"Écrire ton futur",titre:"J'écris mon futur",quand:"Mars",duree:"21 jours",
+  msg:"Tu as fait de la place, rallumé ton feu, planté tes graines, réveillé la magie. Maintenant, tu prends la plume. Vingt et un jours pour écrire la vie que ton âme veut vivre.",
+  q:"Quelle est la première phrase de ton futur ?"}
+];
+const $=id=>document.getElementById(id);
+const lg=k=>{try{return localStorage.getItem(k)}catch(_){return null}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+const APERCU=location.hostname!=="univers.lamagiedalessa.com";
+const BASE=APERCU?"https://univers.lamagiedalessa.com/":"/";
+const IMG=s=>APERCU?"img/"+s+".jpg":"/"+s+"/cover.jpg";
+let st={};try{st=JSON.parse(lg("parcours2027")||"{}")}catch(_){}
+const save=()=>ls("parcours2027",JSON.stringify(st));
+
+function rendre(){
+ const box=$("etapes");box.textContent="";
+ const n=E.filter((e,i)=>st[i]&&st[i].fait).length;
+ const cur=E.findIndex((e,i)=>!(st[i]&&st[i].fait));
+ $("prog").innerHTML=E.map((e,i)=>'<i class="'+(i<n?"f":i===cur?"c":"")+'"></i>').join("");
+ $("progt").textContent=n===E.length?"Les 5 étapes sont faites":"Étape "+(cur+1)+" sur 5 · "+E[cur].titre;
+ const j=Math.ceil((DEPART-new Date())/864e5);
+ $("depart").textContent=j>0?"✨ Départ collectif dans "+j+(j>1?" jours":" jour")+", le 15 décembre. Tu peux déjà commencer.":"";
+ E.forEach((e,i)=>{
+  const s=st[i]||{},fait=!!s.fait,ouvert=i===0||(st[i-1]&&st[i-1].fait)||s.ouvert;
+  const c=document.createElement("article");
+  c.className="et"+(fait?" fait":"")+(!fait&&!ouvert?" lock":"")+(i===cur?" cur":"");
+  c.innerHTML='<div class="img" style="background-image:url('+IMG(e.slug)+')"></div><span class="num">'+(fait?"✓":i+1)+'</span><span class="quand">'+e.quand+'</span>'+
+   '<div class="corps"><p class="nom">'+e.nom+' · '+e.duree+'</p><h2>'+e.titre+'</h2>'+
+   '<p class="verrouille">S\'ouvre quand tu as terminé l\'étape '+i+'. <button class="lien" data-o="'+i+'">L\'ouvrir quand même</button></p>'+
+   '<p class="msg"></p><div class="act"></div></div>';
+  c.querySelector(".msg").textContent=e.msg;
+  const act=c.querySelector(".act");
+  if(e.groupe){const g=document.createElement("a");g.className="btn ghost";g.textContent="Rejoindre le cercle des Gardiens";if(GROUPE){g.href=GROUPE;g.target="_blank";g.rel="noopener"}else{g.href="#";g.onclick=ev=>{ev.preventDefault();alertDoux(g)}}act.appendChild(g)}
+  const a=document.createElement("a");a.className="btn";a.href=BASE+e.slug+"/";if(APERCU){a.target="_blank";a.rel="noopener"}a.textContent="Entrer dans "+e.nom;act.appendChild(a);
+  const corps=c.querySelector(".corps");
+  if(fait){
+   const b=document.createElement("p");b.innerHTML='<span class="badge">Étape faite</span> '+"★".repeat(s.note||0);corps.appendChild(b);
+   if(s.mot){const m=document.createElement("p");m.className="lu";m.textContent=s.mot;corps.appendChild(m)}
+   const ev=document.createElement("p");ev.className="envoi";const eb=document.createElement("a");eb.className="btn ghost";eb.href="#";eb.textContent="💌 Envoyer mon ressenti à Stéphanie";
+   eb.onclick=async x=>{x.preventDefault();try{await navigator.clipboard.writeText(s.mot||"")}catch(_){}const m=lg("parcours_email")||"";window.open(AVIS+(m?"?email="+encodeURIComponent(m):""),"_blank","noopener");eb.textContent="✓ Ton texte est copié : colle-le dans le formulaire"};
+   ev.appendChild(eb);corps.appendChild(ev);
+   const r=document.createElement("button");r.className="lien";r.textContent="Modifier ma note";r.onclick=()=>{st[i].fait=false;save();rendre()};corps.appendChild(r);
+  }else if(ouvert){
+   const t=document.createElement("button");t.className="btn ghost";t.type="button";t.textContent="J'ai terminé cette étape";act.appendChild(t);
+   const f=document.createElement("div");f.className="note";f.hidden=true;
+   f.innerHTML='<label>Comment tu te sens, à la fin de cette étape ?</label><div class="stars">'+[1,2,3,4,5].map(k=>'<button type="button" data-k="'+k+'" aria-label="'+k+' sur 5">★</button>').join("")+'</div><label>'+e.q+'</label><textarea placeholder="Quelques mots, pour toi…"></textarea><button class="btn" type="button">Garder et continuer</button>';
+   let note=s.note||0;const sb=f.querySelectorAll(".stars button");const pn=()=>sb.forEach(x=>x.classList.toggle("on",+x.dataset.k<=note));pn();
+   sb.forEach(x=>x.onclick=()=>{note=+x.dataset.k;pn()});
+   f.querySelector("textarea").value=s.mot||"";
+   t.onclick=()=>{f.hidden=!f.hidden;if(!f.hidden)f.querySelector("textarea").focus()};
+   f.querySelector(".btn").onclick=()=>{st[i]={fait:true,note,mot:f.querySelector("textarea").value.trim()};save();rendre();const nx=document.querySelectorAll(".et")[i+1];if(nx)setTimeout(()=>nx.scrollIntoView({behavior:"smooth",block:"start"}),120)};
+   corps.appendChild(f);
+  }
+  box.appendChild(c);
+ });
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const i=+b.dataset.o;st[i]=Object.assign(st[i]||{},{ouvert:true});save();rendre()});
+ $("fin").classList.toggle("on",n===E.length);
+ $("cadeau").classList.toggle("on",n===E.length);
+}
+function alertDoux(el){el.textContent="Le lien du groupe arrive très bientôt";setTimeout(()=>el.textContent="Rejoindre le cercle des Gardiens",2500)}
+
+function ame(){
+ const box=$("ameIn");let m=lg("parcours_message");
+ const montre=(anim)=>{box.innerHTML='<p class="msgAme"></p><small>Ton message pour ce voyage. Reviens le lire quand tu en as besoin.</small>';const p=box.querySelector(".msgAme");p.textContent="«\u00a0"+m+"\u00a0»";if(!anim)p.style.animation="none"};
+ if(m){montre(false);return}
+ $("ameBtn").onclick=()=>{m=MESSAGES[Math.floor(Math.random()*MESSAGES.length)];ls("parcours_message",m);montre(true)};
+}
+function ouvrir(){ame();$("gate").style.display="none";$("app").classList.add("on");if(!Object.keys(st).length)$("avant").open=true;rendre()}
+
+// Verrou : un seul e-mail ouvre les cinq univers sur ce téléphone
+(function(){
+ const API="https://verrou.magie-alessa.workers.dev",DV="alessa_appareil";
+ let dev=lg(DV);if(!dev){dev=crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now();ls(DV,dev)}
+ if(APERCU||lg("pass_"+PACK)){ouvrir();return}
+ $("gate").onsubmit=async ev=>{ev.preventDefault();const b=$("ok"),er=$("err"),email=$("mail").value.trim();er.textContent="";b.disabled=true;b.textContent="Un instant…";
+  try{
+   const act=async p=>(await fetch(API+"/activer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,produit:p,appareil:dev,tactile:navigator.maxTouchPoints>1})})).json();
+   const pass={};let refus=null;
+   for(const e of E){try{const x=await act(e.slug);if(x.ok)pass[e.slug]=x.pass;else refus=refus||x.raison}catch(_){}}
+   const r=Object.keys(pass).length===E.length?{ok:true}:{ok:false,raison:refus};
+   if(r.ok){for(const k in pass)ls("pass_"+k,pass[k]);ls("pass_"+PACK,"1");ls("parcours_email",email);ouvrir()}
+   else if(r.raison==="appareils")er.textContent="Ton voyage est déjà ouvert sur deux appareils. Si tu as changé de téléphone ou d'ordinateur, réponds au mail de ta commande : on te remet l'accès.";
+   else er.textContent="Cet e-mail n'apparaît pas parmi les commandes du parcours. Vérifie l'orthographe, ou essaie l'autre e-mail que tu utilises. Sinon, réponds au mail de ta commande.";
+  }catch(_){er.textContent="Pas de réseau pour l'instant. Réessaie dans un moment."}
+  b.disabled=false;b.textContent="J'entre dans mon voyage"};
+})();
+
+// Garder le voyage sur l'écran d'accueil
+(function(){
+ if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true){$("instLi").remove();return}
+ const ua=navigator.userAgent,box=$("inst"),ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+ const autre=/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram|WhatsApp|GSA\//.test(ua);
+ if(ios&&!autre)box.textContent="Dans Safari, touche Partager (le carré avec la flèche), puis « Sur l'écran d'accueil ». Tes cinq univers s'ouvrent depuis cette seule icône.";
+ else if(ios)box.textContent="Ouvre cette page dans Safari, puis Partager → « Sur l'écran d'accueil ».";
+ else if(android)box.textContent="Dans Chrome, touche ⋮ puis « Ajouter à l'écran d'accueil ».";
+ else box.textContent="Ajoute cette page à tes favoris.";
+})();
+</script>
+</body>
+</html>
