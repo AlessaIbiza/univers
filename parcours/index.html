@@ -64,6 +64,20 @@ h1{font-size:clamp(30px,8.4vw,44px);color:var(--gold2);text-align:center;margin-
 .et.lock .verrouille{display:block}
 .et.fait .num{background:linear-gradient(135deg,#f3cf86,#d99a45);color:#2a1606}
 .et.cur{border-color:var(--gold);box-shadow:0 0 0 1px #e9bf7466,0 18px 50px -24px #f0a050}
+.et.mys{cursor:pointer;min-height:270px}
+.et.mys .img{position:absolute;inset:0;height:auto;filter:blur(18px) brightness(.42) saturate(1.3);transform:scale(1.2)}
+.et.mys .corps,.et.mys .num,.et.mys .quand{display:none}
+.myst{position:relative;z-index:2;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:26px 18px}
+.myst .k{color:var(--gold)}
+.myst h2{font-size:clamp(28px,8vw,38px);color:var(--gold2);text-shadow:0 2px 24px #000}
+.myst .cta{font-size:14.5px;color:#2a1606;background:linear-gradient(135deg,#f3cf86,#d99a45);padding:9px 16px;border-radius:999px;font-weight:700;animation:respire 2.6s ease-in-out infinite}
+.myst .cta.off{background:#ffffff14;color:var(--muted);animation:none;font-weight:600}
+@keyframes respire{0%,100%{box-shadow:0 0 0 0 #f3cf8600}50%{box-shadow:0 0 28px 4px #f3cf8655}}
+.et.lock.mys{opacity:.7}
+.et.lock.mys .img{filter:blur(18px) brightness(.25) grayscale(.7)}
+.et.revele{animation:revele 1.4s ease both}
+@keyframes revele{from{opacity:0;transform:scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.son{position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom));right:14px;width:42px;height:42px;border-radius:50%;border:1px solid #e9bf7488;background:#0d0816cc;color:var(--gold2);font-size:18px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .badge{display:inline-block;font-size:12px;color:#2a1606;background:var(--gold);border-radius:999px;padding:3px 10px;font-weight:700}
 .note{background:#0d0816;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .note[hidden]{display:none}
@@ -98,6 +112,10 @@ h1{font-size:clamp(30px,8.4vw,44px);color:var(--gold2);text-align:center;margin-
 </style>
 </head>
 <body>
+<audio id="aAmb" src="/portail/s/amb.mp3" loop preload="auto"></audio>
+<audio id="aDoor" src="/portail/s/door.mp3" preload="auto"></audio>
+<audio id="aRew" src="/portail/s/reward.mp3" preload="auto"></audio>
+<button class="son" id="son" type="button" aria-label="Musique">🔊</button>
 <main class="w">
  <p class="k">Les voyages intérieurs d'Alessa</p>
  <h1>Je reprends<br>le pouvoir<br>sur ma vie</h1>
@@ -187,7 +205,7 @@ const MESSAGES=[
 ];
 const AVIS="https://vivant.gardiendelaterre.com/forms/OJ65qQmDTE";
 const E=[
- {slug:"karma-serie",nom:"Karma, la série",titre:"Je me libère",quand:"15 → 21 déc.",duree:"7 jours",
+ {slug:"karma-serie",nom:"Karma, la série",titre:"Je libère mon passé",quand:"15 → 21 déc.",duree:"7 jours",
   msg:"On commence par faire de la place. Pendant 7 jours, tu regardes en face ce qui se répète dans ta vie, et tu le laisses partir. Un épisode par jour, au casque, dans un moment rien qu'à toi. La libération se termine le 21 décembre, au solstice.",
   q:"Qu'est-ce que tu as laissé partir ?"},
  {slug:"lilith",nom:"Lilith",titre:"Je rallume mon feu",quand:"De Noël au Nouvel An",duree:"7 jours",
@@ -228,6 +246,12 @@ function rendre(){
    '<p class="verrouille">S\'ouvre quand tu as terminé l\'étape '+i+'. <button class="lien" data-o="'+i+'">L\'ouvrir quand même</button></p>'+
    '<p class="msg"></p><div class="act"></div></div>';
   c.querySelector(".msg").textContent=e.msg;
+  const mys=!fait&&(!ouvert||!s.vu);
+  if(mys){c.classList.add("mys");const m=document.createElement("div");m.className="myst";
+   m.innerHTML='<p class="k">Étape '+(i+1)+' · '+e.quand+'</p><h2></h2>'+(ouvert?'<span class="cta">✨ Touche pour découvrir ton univers</span>':'<span class="cta off">🔒 S\'ouvre quand l\'étape '+i+' est terminée</span><button class="lien" data-o="'+i+'">L\'ouvrir quand même</button>');
+   m.querySelector("h2").textContent=e.titre;c.appendChild(m);
+   if(ouvert){c.tabIndex=0;c.setAttribute("role","button");c.onclick=()=>{son("aDoor");st[i]=Object.assign(st[i]||{},{vu:true});save();rendre();const el=document.querySelectorAll(".et")[i];if(el){el.classList.add("revele");el.scrollIntoView({behavior:"smooth",block:"start"})}}}
+  }
   const act=c.querySelector(".act");
   if(e.groupe){const g=document.createElement("a");g.className="btn ghost";g.textContent="Rejoindre le cercle des Gardiens";if(GROUPE){g.href=GROUPE;g.target="_blank";g.rel="noopener"}else{g.href="#";g.onclick=ev=>{ev.preventDefault();alertDoux(g)}}act.appendChild(g)}
   const a=document.createElement("a");a.className="btn";a.href=BASE+e.slug+"/";if(APERCU){a.target="_blank";a.rel="noopener"}a.textContent="Entrer dans "+e.nom;act.appendChild(a);
@@ -247,22 +271,27 @@ function rendre(){
    sb.forEach(x=>x.onclick=()=>{note=+x.dataset.k;pn()});
    f.querySelector("textarea").value=s.mot||"";
    t.onclick=()=>{f.hidden=!f.hidden;if(!f.hidden)f.querySelector("textarea").focus()};
-   f.querySelector(".btn").onclick=()=>{st[i]={fait:true,note,mot:f.querySelector("textarea").value.trim()};save();rendre();const nx=document.querySelectorAll(".et")[i+1];if(nx)setTimeout(()=>nx.scrollIntoView({behavior:"smooth",block:"start"}),120)};
+   f.querySelector(".btn").onclick=()=>{st[i]=Object.assign(st[i]||{},{fait:true,vu:true,note,mot:f.querySelector("textarea").value.trim()});save();son("aRew");rendre();const nx=document.querySelectorAll(".et")[i+1];if(nx)setTimeout(()=>nx.scrollIntoView({behavior:"smooth",block:"start"}),120)};
    corps.appendChild(f);
   }
   box.appendChild(c);
  });
- box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const i=+b.dataset.o;st[i]=Object.assign(st[i]||{},{ouvert:true});save();rendre()});
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const i=+b.dataset.o;st[i]=Object.assign(st[i]||{},{ouvert:true});save();rendre()});
  $("fin").classList.toggle("on",n===E.length);
  $("cadeau").classList.toggle("on",n===E.length);
 }
 function alertDoux(el){el.textContent="Le lien du groupe arrive très bientôt";setTimeout(()=>el.textContent="Rejoindre le cercle des Gardiens",2500)}
 
+let muet=lg("parcours_muet")==="1";
+function son(id){if(muet)return;try{const a=$(id);a.currentTime=0;a.volume=.8;a.play().catch(()=>{})}catch(_){}}
+function ambiance(){const a=$("aAmb");$("son").textContent=muet?"🔇":"🔊";if(muet){a.pause();return}a.volume=.45;a.play().catch(()=>{})}
+$("son").onclick=ev=>{ev.stopPropagation();muet=!muet;ls("parcours_muet",muet?"1":"0");ambiance()};
+addEventListener("pointerdown",function d(){removeEventListener("pointerdown",d);ambiance()},{once:true});
 function ame(){
  const box=$("ameIn");let m=lg("parcours_message");
  const montre=(anim)=>{box.innerHTML='<p class="msgAme"></p><small>Ton message pour ce voyage. Reviens le lire quand tu en as besoin.</small>';const p=box.querySelector(".msgAme");p.textContent="«\u00a0"+m+"\u00a0»";if(!anim)p.style.animation="none"};
  if(m){montre(false);return}
- $("ameBtn").onclick=()=>{m=MESSAGES[Math.floor(Math.random()*MESSAGES.length)];ls("parcours_message",m);montre(true)};
+ $("ameBtn").onclick=()=>{son("aRew");m=MESSAGES[Math.floor(Math.random()*MESSAGES.length)];ls("parcours_message",m);montre(true)};
 }
 function ouvrir(){ame();$("gate").style.display="none";$("app").classList.add("on");if(!Object.keys(st).length)$("avant").open=true;rendre()}
 
