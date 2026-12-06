@@ -315,7 +315,7 @@ button{font-family:inherit}
  <button class="link" id="offerBtn" type="button">✨ Voir l'offre du moment</button>
  <div class="offer" id="offer" hidden><span id="offerTxt"></span><span class="code" id="code"></span><button class="ghost" id="copy" type="button">Copier le code</button><span class="hint">Colle-le au moment de valider ta commande.</span></div>
  <button class="ghost" id="msgBtn" type="button">Rester connectée à la magie d'Alessa 💌</button>
- <div class="links"><button class="link" id="other" type="button">Voir un autre monde</button><span>·</span><button class="link" id="allBtn" type="button">Tous mes mondes</button></div>
+ <div class="links"><button class="link" id="other" type="button">Voir un autre monde</button><span>·</span><a class="link" id="allBtn" href="/vitrine/">Tous mes mondes</a></div>
  <div class="links small"><button class="link" id="back" type="button">Revenir à mon message</button><span>·</span><button class="link" id="restart" type="button">Recommencer</button><span>·</span><button class="link" id="keep" type="button">Garder mon message</button></div>
 </div></section>
 
@@ -528,7 +528,7 @@ addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t
 const MOS=[["Séries de Fiction audio immersive®",k=>P[k].s&&!P[k].kid],["Programmes et voyages intérieurs",k=>!P[k].s&&!P[k].kid],["Pour les enfants et la famille",k=>P[k].kid]];
 function buildMos(){const g=$("mosGrid");if(g.childElementCount)return;MOS.forEach(([t,f])=>{const ks=Object.keys(P).filter(f);if(!ks.length)return;const h=document.createElement("h3");h.textContent=t;g.appendChild(h);const d=document.createElement("div");d.className="mgrid";
  ks.forEach(k=>{const b=document.createElement("button");b.type="button";b.className="tile";const i=document.createElement("img");i.src="c/"+k+".jpg";i.alt="";i.loading="lazy";const sp=document.createElement("span");sp.textContent=P[k].n;b.append(i,sp);b.onclick=()=>{$("mosaic").hidden=true;sPick();enterWorld(k)};d.appendChild(b)});g.appendChild(d)})}
-$("allBtn").onclick=()=>{sPick();buildMos();$("mosaic").hidden=false;$("mosaic").scrollTop=0};
+
 $("mosClose").onclick=()=>{$("mosaic").hidden=true};
 $("restart").onclick=()=>{$("again").onclick()};
 $("keep").onclick=()=>{sPick();const c=document.createElement("canvas"),W=1080,H=1350;c.width=W;c.height=H;const x=c.getContext("2d");
