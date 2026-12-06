@@ -169,7 +169,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.2em;t
   <div class="mark">La magie d'Alessa</div>
   <h1>Entre dans les univers</h1>
   <p class="lead">Un nouveau genre, la <b>Fiction audio immersive®</b> : un film audio, une série… et le héros, c'est toi. Choisis ton monde, ferme les yeux, et laisse la magie entrer dans ta vie.</p>
-  <a class="besoin" href="/portail/">✨ De quoi ai-je besoin aujourd'hui ? ›</a>
+  <div class="pills"><a class="besoin" href="/portail/">✨ De quoi ai-je besoin aujourd'hui ? ›</a><button type="button" class="mc" id="mcBtn">🔑 J'ai déjà un coffret</button></div>
+  <section class="mesu" id="mesU" hidden aria-labelledby="mesUt"><div class="mhd"><h2 id="mesUt">✨ Mes univers</h2><button type="button" class="mchg" id="mChg">Changer d'e-mail</button></div><p class="mwho" id="mWho"></p><div class="mrow" id="mRow"></div><h3 class="mdisc">Découvrir les autres univers</h3></section>
   <div class="filters" id="chips" role="group" aria-label="Filtrer les univers"></div>
  </header>
  <style>.besoin{display:inline-block;margin:2px auto 14px;padding:9px 18px;border:1px solid rgba(233,201,143,.55);border-radius:999px;text-decoration:none;color:var(--gold);font-size:14px;letter-spacing:.02em;background:rgba(233,201,143,.06)}</style>
@@ -290,4 +291,67 @@ aud.addEventListener("timeupdate",()=>{const b=$("pb");if(b&&aud.duration)b.styl
 aud.addEventListener("play",()=>{const p=$("pp");if(p)p.textContent="❚❚"});aud.addEventListener("pause",()=>{const p=$("pp");if(p)p.textContent="▶"});
 </script>
 
+
+<div class="mmod" id="mMod" hidden role="dialog" aria-modal="true" aria-labelledby="mModT"><form class="mbx" id="mForm"><button type="button" class="mx" id="mX" aria-label="Fermer">×</button><h3 id="mModT">Mes univers</h3><p>Tu as déjà des coffrets ? Entre l'e-mail de tes commandes : tous tes univers s'ouvrent d'un coup.</p><input type="email" id="mMail" placeholder="ton e-mail" autocomplete="email" required><button class="mgo" id="mGo" type="submit">Ouvrir mes univers</button><p class="merr" id="mErr" aria-live="polite"></p><p class="mnote">Tu découvres ? Pas besoin de te connecter : promène-toi librement.</p></form></div>
+<style>
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:2px auto 14px}.pills .besoin{margin:0}.mc{display:inline-block;padding:9px 18px;border:1px solid rgba(233,201,143,.55);border-radius:999px;color:var(--gold);font:14px var(--body);letter-spacing:.02em;background:rgba(233,201,143,.06);cursor:pointer}
+.mmod{position:fixed;inset:0;z-index:95;background:rgba(7,6,10,.85);display:flex;align-items:center;justify-content:center;padding:22px}
+.mmod[hidden]{display:none}
+.mbx{position:relative;width:100%;max-width:360px;border:1px solid var(--gold2);border-radius:22px;background:linear-gradient(160deg,#1d1510,#0d0a0c);padding:26px 22px;text-align:center;display:flex;flex-direction:column;gap:12px}
+.mbx h3{font:400 26px var(--display);color:var(--gold);margin:0;letter-spacing:.04em}
+.mbx p{font-size:14px;color:var(--muted);margin:0;line-height:1.45}
+.mbx input{font:16px var(--body);color:var(--fg);background:#0a0809;border:1px solid var(--gold2);border-radius:12px;padding:13px}
+.mgo{font:600 15px var(--body);color:#1a0f05;background:var(--gold);border:0;border-radius:999px;padding:13px;cursor:pointer}
+.mgo:disabled{opacity:.6}
+.merr{color:#ffb4a8!important;min-height:1em}
+.mnote{font-size:12.5px!important;opacity:.8}
+.mx{position:absolute;top:8px;right:12px;background:none;border:0;color:var(--muted);font-size:26px;cursor:pointer}
+.mesu{margin:6px 0 8px;text-align:left}
+.mesu[hidden]{display:none}
+.mhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mesu h2{font:400 26px var(--display);color:var(--gold);margin:0;letter-spacing:.04em}
+.mchg{background:none;border:0;color:var(--muted);font:13px var(--body);text-decoration:underline;cursor:pointer}
+.mwho{font-size:13px;color:var(--muted);margin:2px 0 12px}
+.mrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.mrow a{position:relative;flex:none;width:122px;scroll-snap-align:start;text-decoration:none}
+.mrow img{width:122px;height:122px;object-fit:cover;border-radius:12px;border:1px solid rgba(233,201,143,.35);display:block}
+.mrow i{position:absolute;left:6px;top:96px;font:600 10px var(--body);color:#1a0f05;background:var(--gold);border-radius:999px;padding:3px 8px;font-style:normal}
+.mrow span{display:block;font-size:12px;color:var(--fg);margin-top:6px;line-height:1.25}
+.mdisc{font:400 20px var(--display);color:var(--gold);margin:22px 0 4px;letter-spacing:.04em;text-align:center}
+</style>
+<script>
+(function(){
+ const API="https://verrou.magie-alessa.workers.dev",DV="alessa_appareil",SKIP={"vivant":1,"georges":1};
+ const $=id=>document.getElementById(id);
+ const lg=k=>{try{return localStorage.getItem(k)}catch(_){return null}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+ const LIST=(typeof DATA!=="undefined"?DATA:[]).filter(d=>!SKIP[d.s]);
+ let dev=lg(DV);if(!dev){dev=crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now();ls(DV,dev)}
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ function owned(){return LIST.filter(d=>lg("pass_"+d.s))}
+ function render(){const o=owned(),sec=$("mesU");
+  if(!o.length){sec.hidden=true;$("mcBtn").textContent="🔑 J'ai déjà un coffret";return}
+  const em=lg("alessa_email");sec.hidden=false;
+  $("mWho").textContent=(em?em+" · ":"")+o.length+(o.length>1?" univers ouverts":" univers ouvert");
+  $("mRow").innerHTML=o.map(d=>'<a href="../'+d.s+'/"><img src="c/'+d.s+'.jpg" alt=""><i>▶ Ouvert</i><span>'+esc(d.n)+'</span></a>').join("");
+  $("mcBtn").textContent="✓ Mes coffrets ouverts";
+  const ids=new Set(o.map(d=>d.s));document.querySelectorAll(".tile").forEach(t=>{if(ids.has(t.dataset.s))t.classList.add("mine")})}
+ function openM(){$("mMod").hidden=false;$("mErr").textContent="";$("mMail").value=lg("alessa_email")||"";setTimeout(()=>$("mMail").focus(),50)}
+ $("mcBtn").onclick=()=>{if(owned().length){$("mesU").scrollIntoView({behavior:"smooth",block:"start"});return}openM()};
+ $("mChg").onclick=openM;$("mX").onclick=()=>{$("mMod").hidden=true};
+ $("mMod").addEventListener("click",e=>{if(e.target===$("mMod"))$("mMod").hidden=true});
+ $("mForm").onsubmit=async e=>{e.preventDefault();const email=$("mMail").value.trim().toLowerCase(),b=$("mGo");if(!email)return;
+  b.disabled=true;b.textContent="Je cherche tes univers…";$("mErr").textContent="";
+  let ok=0,pleins=0,i=0;const todo=LIST.slice();
+  async function one(d){try{const r=await (await fetch(API+"/activer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,produit:d.s,appareil:dev,tactile:navigator.maxTouchPoints>1})})).json();
+    if(r&&r.ok&&!r.doux){ls("pass_"+d.s,r.pass);ok++}else if(r&&r.raison==="appareils")pleins++}catch(_){}}
+  async function worker(){while(i<todo.length){const d=todo[i++];await one(d)}}
+  await Promise.all([worker(),worker(),worker(),worker(),worker()]);
+  b.disabled=false;b.textContent="Ouvrir mes univers";
+  if(ok){ls("alessa_email",email);$("mMod").hidden=true;render();$("mesU").scrollIntoView({behavior:"smooth",block:"start"})}
+  else if(pleins)$("mErr").textContent="Tes univers sont déjà ouverts sur deux autres appareils. Si tu as changé de téléphone, réponds au mail de ton achat : on te remet l'accès.";
+  else $("mErr").textContent="Aucun univers trouvé avec cet e-mail. Vérifie l'adresse de ta commande (souvent une autre boîte), ou réponds au mail de ton achat.";
+ };
+ render();
+})();
+</script>
 </body></html>
