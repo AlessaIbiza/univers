@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Je reprends le pouvoir sur ma vie · Le parcours 2027</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0816">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mon parcours">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:"GC";src:url("/fonts/grandcentral.woff") format("woff");font-display:swap}
+:root{color-scheme:dark;--nuit:#0d0816;--card:#1a1028;--line:#3b2a55;--ink:#f7eee0;--muted:#c3b4d3;--gold:#e9bf74;--gold2:#f6dfae;--fire:#f08a3c;
+ --t:"GC",Georgia,serif;--b:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--nuit);color:var(--ink);font:16px/1.55 var(--b);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 520px at 75% -8%,#5a3318 0%,transparent 62%),radial-gradient(700px 600px at -10% 40%,#2c1850 0%,transparent 60%),radial-gradient(600px 500px at 110% 90%,#3a1d10 0%,transparent 60%),var(--nuit)}
+.w{max-width:640px;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(60px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--t);font-weight:300;margin:0;line-height:1.08;letter-spacing:.02em}
+.k{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-align:center;margin:0}
+h1{font-size:clamp(30px,8.4vw,44px);color:var(--gold2);text-align:center;margin-top:12px}
+.sous{font-family:var(--t);color:var(--gold);text-align:center;letter-spacing:.2em;font-size:15px;margin:12px 0 0;display:flex;align-items:center;gap:12px;justify-content:center}
+.sous::before,.sous::after{content:"";height:1px;width:42px;background:var(--gold);opacity:.7}
+.mantra{margin:18px auto 6px;max-width:30ch;text-align:center;font-family:var(--t);font-size:21px;line-height:1.35;color:var(--ink);padding:18px 16px;border-top:1px solid #e9bf7440;border-bottom:1px solid #e9bf7440}
+.mantra small{display:block;font-family:var(--b);font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:8px}
+/* entrée */
+#gate{margin-top:30px;background:linear-gradient(160deg,#241640,#140c22);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+#gate p{margin:0;color:var(--muted)}
+#gate input{font:17px var(--b);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#0d0816;color:var(--ink);width:100%}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;font:600 16px var(--b);padding:14px 22px;border-radius:999px;border:0;background:linear-gradient(135deg,#f3cf86,#d99a45);color:#2a1606;text-decoration:none;cursor:pointer;box-shadow:0 8px 28px -10px #e9a64a}
+.btn.ghost{background:none;border:1px solid var(--gold);color:var(--gold);box-shadow:none}
+.btn[disabled]{opacity:.6}
+#err{color:#ffb39b;font-size:14px;min-height:1em}
+#app{display:none}#app.on{display:block}
+/* progression */
+.prog{margin:28px 0 6px;display:flex;gap:6px}
+.prog i{flex:1;height:5px;border-radius:9px;background:#ffffff1c;overflow:hidden;position:relative}
+.prog i.f{background:linear-gradient(90deg,#f3cf86,#f08a3c)}
+.prog i.c::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,#f3cf86,#f08a3c);animation:pulse 2.4s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.4}to{opacity:1}}
+.progt{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.depart{margin:18px 0 0;text-align:center;font-size:14.5px;color:var(--gold2)}
+/* étapes */
+.etapes{display:flex;flex-direction:column;gap:0;margin-top:18px}
+.jb{font-size:30px;color:var(--gold2);text-align:center;margin-top:34px}
+.jbs{text-align:center;color:var(--muted);margin:6px 0 0;font-style:italic;font-family:Georgia,serif}
+.trace{height:54px;position:relative;display:flex;justify-content:center;align-items:center}
+.trace::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dotted #e9bf7455}
+.trace i{position:relative;font-style:normal;font-size:16px;color:#e9bf7466;background:var(--nuit);padding:4px;border-radius:50%}
+.trace.on::before{border-left-color:var(--gold)}
+.trace.on i{color:var(--gold2);text-shadow:0 0 14px #f3cf86}
+.lu{font-family:Georgia,serif;font-style:italic;font-size:15.5px;color:#eadcc5;background:#f6dfae0d;border-left:2px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 12px}
+.lu .jd{display:block;font-style:normal;font-family:var(--b);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.et{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.et .img{position:relative;height:190px;background-size:cover;background-position:center}
+.et .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#1a1028 98%)}
+.et .num{position:absolute;left:16px;top:14px;z-index:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#0d0816cc;border:1px solid var(--gold);font-family:var(--t);font-size:20px;color:var(--gold)}
+.et .quand{position:absolute;right:14px;top:16px;z-index:1;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:#0d0816cc;padding:5px 10px;border-radius:999px;color:var(--fire);font-weight:700}
+.et .corps{padding:0 18px 20px;margin-top:-34px;position:relative;z-index:1;display:flex;flex-direction:column;gap:10px}
+.et h2{font-size:28px;color:var(--gold2)}
+.et .nom{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0}
+.et p{margin:0}
+.et .msg{color:#e8dccb}
+.et .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.et.lock{opacity:.55}
+.et.lock .img{filter:grayscale(.6) brightness(.55)}
+.et.lock .corps .msg,.et.lock .act{display:none}
+.et .verrouille{display:none;font-size:14px;color:var(--muted)}
+.et.lock .verrouille{display:block}
+.et.fait .num{background:linear-gradient(135deg,#f3cf86,#d99a45);color:#2a1606}
+.et.cur{border-color:var(--gold);box-shadow:0 0 0 1px #e9bf7466,0 18px 50px -24px #f0a050}
+.et.mys{cursor:pointer;min-height:270px}
+.et.mys .img{position:absolute;inset:0;height:auto;transition:filter 1.3s ease,transform 1.3s ease,opacity 1.3s ease}
+.et.mys .img::after{background:radial-gradient(130% 100% at 50% 50%,transparent 0%,#0d081640 55%,#0d0816b0 100%)}
+.et.mys::before{content:"";position:absolute;inset:8px;border:1px solid #e9bf7455;border-radius:16px;z-index:1;pointer-events:none}
+.myst{transition:opacity 1.1s ease,filter 1.1s ease,transform 1.1s ease}
+.et.dissout .myst{opacity:0;filter:blur(14px);transform:scale(1.08)}
+.et.dissout .img{filter:blur(22px) brightness(1.6);transform:scale(1.15);opacity:.2}
+.et.mys .corps,.et.mys .num,.et.mys .quand{display:none}
+.myst{position:relative;z-index:2;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:26px 18px}
+.myst .k{color:var(--gold)}
+.myst h2{font-size:clamp(28px,8vw,38px);color:var(--gold2);text-shadow:0 2px 18px #000,0 0 40px #000}
+.myst .k{text-shadow:0 1px 10px #000}
+.myst .cta{font-size:14.5px;color:#2a1606;background:linear-gradient(135deg,#f3cf86,#d99a45);padding:9px 16px;border-radius:999px;font-weight:700;animation:respire 2.6s ease-in-out infinite}
+.myst .cta.off{background:#ffffff14;color:var(--muted);animation:none;font-weight:600}
+@keyframes respire{0%,100%{box-shadow:0 0 0 0 #f3cf8600}50%{box-shadow:0 0 28px 4px #f3cf8655}}
+.et.lock.mys{opacity:.7}
+.et.lock.mys .img{filter:brightness(.6) grayscale(.8)}
+.et.revele{animation:revele 1.4s ease both}
+@keyframes revele{from{opacity:0;transform:scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.son{position:fixed;z-index:50;bottom:max(14px,env(safe-area-inset-bottom));right:14px;width:42px;height:42px;border-radius:50%;border:1px solid #e9bf7488;background:#0d0816cc;color:var(--gold2);font-size:18px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.badge{display:inline-block;font-size:12px;color:#2a1606;background:var(--gold);border-radius:999px;padding:3px 10px;font-weight:700}
+.note{background:#0d0816;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.note[hidden]{display:none}
+.note label{font-size:14px;color:var(--gold2)}
+.stars{display:flex;gap:6px}
+.stars button{background:none;border:0;font-size:28px;line-height:1;color:#ffffff30;cursor:pointer;padding:2px}
+.stars button.on{color:var(--gold)}
+.note textarea{font:16px/1.45 var(--b);color:var(--ink);background:#150d22;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:90px;resize:vertical;width:100%}
+.lu{font-size:14px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px;white-space:pre-wrap}
+.cadeau{margin-top:16px;border:1px dashed var(--gold);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;background:#e9bf740d}
+.cadeau h3{font-size:22px;color:var(--gold2)}
+.fin{text-align:center;padding:26px 18px;border-radius:22px;background:linear-gradient(160deg,#3a2210,#1a1028);border:1px solid var(--gold);display:none}
+.fin.on{display:block}
+.cadeau .cad-open{display:none}.cadeau.on .cad-open{display:flex;flex-direction:column;gap:8px}.cadeau.on .cad-lock{display:none}
+.cadeau:not(.on){opacity:.6;filter:grayscale(.5)}
+.cadeau.on{border-style:solid;box-shadow:0 0 40px -12px #f0a050}
+.fin h2{font-size:30px;color:var(--gold2)}
+.mot{margin-top:24px;color:var(--muted);font-size:14.5px;text-align:center;line-height:1.6}
+.mot b{color:var(--gold2);font-weight:600}
+.ame{margin-top:18px;text-align:center;padding:22px 18px;border-radius:22px;background:radial-gradient(400px 200px at 50% 0%,#5a3a1866,transparent 70%),#170e26;border:1px solid #e9bf7466}
+.ame .sub2{color:var(--muted);margin:10px 0 14px;font-size:15px}
+.ame .msgAme{font-family:var(--t);font-size:23px;line-height:1.35;color:var(--gold2);margin:14px 0 4px;animation:apparait 2.2s ease both}
+.ame .msgAme+small{color:var(--muted);font-size:12.5px}
+@keyframes apparait{from{opacity:0;filter:blur(8px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+.avant{margin-top:26px;background:#ffffff0a;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.avant summary{cursor:pointer;font-family:var(--t);font-size:19px;color:var(--gold2);list-style:none}
+.avant summary::-webkit-details-marker{display:none}
+.avant ol{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;color:#e8dccb}
+.avant b{color:var(--gold2);font-weight:600}
+.envoi{margin-top:6px;font-size:14px;color:var(--muted)}
+.lien{background:none;border:0;color:var(--muted);text-decoration:underline;font:13px var(--b);cursor:pointer;padding:0}
+.vente{margin-top:26px;border:1px solid var(--gold);border-radius:22px;padding:20px;background:linear-gradient(160deg,#2a1810,#140c22);display:flex;flex-direction:column;gap:14px}
+.vente[hidden]{display:none}
+.vente h2{font-size:26px;color:var(--gold2);text-align:center}
+.vente img{width:100%;border-radius:16px;display:block;border:1px solid #e9bf7455}
+.vente .acc{margin:0;font-family:var(--t);font-size:17px;line-height:1.4;letter-spacing:.03em;text-transform:uppercase;color:var(--gold2);text-align:center}
+.vente .txt{margin:0;color:#e8dccb;font-size:15.5px;line-height:1.6;text-align:center}
+.vente ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.vente li{display:flex;gap:12px;align-items:center;background:#0d081699;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.vente li b{font-family:var(--t);font-weight:300;color:var(--gold);font-size:18px;min-width:26px;text-align:center}
+.vente li span{color:var(--muted);font-size:12.5px;display:block}
+.prix{text-align:center;margin:0;font-size:15px;color:var(--ink)}.prix s{color:var(--muted)}.prix strong{color:var(--gold2);font-size:22px;font-family:var(--t);font-weight:300}
+.vente .btn{width:100%}
+.vente .off{text-align:center;margin:0;font-size:13px;color:var(--muted)}
+.intro{background:#0d081699;border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:9px}
+.intro .t{font-family:var(--t);font-size:19px;color:var(--gold2);margin:0}
+.intro .x{margin:0;color:#e8dccb;font-size:15px;line-height:1.55}
+.intro label{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink);cursor:pointer}
+.intro input{accent-color:#e9bf74;width:20px;height:20px;margin:1px 0 0;flex:none}
+.intro .ok{margin:0;font-size:13.5px;color:var(--gold)}
+.btn.off{opacity:.4;pointer-events:none}
+.motA{margin:6px 0 18px;padding:20px 18px;border-radius:22px;background:radial-gradient(400px 200px at 50% 0%,#5a3a1855,transparent 70%),#170e26;border:1px solid #e9bf7455;display:flex;flex-direction:column;gap:10px}
+.motA p{margin:0;color:#e8dccb;font-size:15.5px;line-height:1.6}
+.motA .sig{font-family:var(--t);color:var(--gold2);font-size:19px;text-align:right}
+.defi{border:1px dashed var(--gold);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px;background:#e9bf740a}
+.defi .t{font-family:var(--t);font-size:19px;color:var(--gold2);margin:0}
+.defi .x{margin:0;color:#e8dccb;font-size:14.5px;line-height:1.55}
+.defi input{font:15px var(--b);padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#150d22;color:var(--ink);width:100%}
+.defi .ok{margin:0;font-size:13.5px;color:var(--gold)}
+.defis{margin:0;padding-left:18px;color:#e8dccb;font-size:14px;display:flex;flex-direction:column;gap:4px}
+/* refonte : entrée d'aventure */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:zoomlent 30s ease-in-out infinite alternate}
+@keyframes zoomlent{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hgrad{position:absolute;inset:0;background:linear-gradient(180deg,#0d081688 0%,transparent 22%,transparent 45%,#0d0816dd 78%,#0d0816 100%)}
+.hin{position:relative;z-index:1;padding:0 20px calc(70px + env(safe-area-inset-bottom));text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;animation:monte 2.4s ease .3s both}
+@keyframes monte{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.hero .k{color:var(--gold2);text-shadow:0 1px 10px #000}
+.ht{font-size:clamp(40px,12vw,64px);color:#fff4df;text-transform:uppercase;letter-spacing:.04em;text-shadow:0 4px 30px #000,0 0 60px #f08a3c55;margin-top:8px}
+.hs{margin:6px 0 16px;color:#eadcc5;font-size:15px;text-shadow:0 1px 8px #000}
+.scroll{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:var(--gold);font-size:26px;animation:flotte 2s ease-in-out infinite}
+@keyframes flotte{50%{transform:translate(-50%,6px)}}
+.prologue{text-align:center;padding:40px 0 26px}
+.p1{font-family:var(--t);font-size:clamp(30px,8.6vw,42px);line-height:1.15;color:var(--gold2);margin:14px 0 0;text-shadow:0 0 40px #f08a3c44}
+.titreS{font-size:30px;color:var(--gold2);text-align:center;margin-top:40px}
+.carte{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:0}
+.carte li{position:relative;height:150px;border-radius:20px;overflow:hidden;border:1px solid #e9bf7455;display:flex;align-items:flex-end;padding:14px 16px;background-size:cover;background-position:center}
+.carte li::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0816ee 0%,#0d081688 60%,#0d081633 100%)}
+.carte li div{position:relative}
+.carte .n{font-family:var(--t);color:var(--gold);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.carte .ti{font-family:var(--t);font-size:25px;color:#fff4df;line-height:1.1;margin:4px 0 2px}
+.carte .qd{font-size:13px;color:var(--muted)}
+.carte .tr{height:30px;border-left:2px dotted #e9bf7477;margin-left:50%}
+.carte li.vu{opacity:1!important;animation:revele 1.2s ease both}
+.lois{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.lois li{display:flex;gap:14px;align-items:flex-start;background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:15px;color:#e8dccb;line-height:1.5}
+.lois b{font-size:20px;line-height:1.2;flex:none;width:26px;text-align:center;color:var(--gold)}
+.lois strong{color:var(--gold2);font-weight:600}
+.seuil{text-align:center;margin:40px 0 10px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.btn.grand{font-size:18px;padding:18px 30px;animation:respire 2.6s ease-in-out infinite}
+#porte{padding-top:30px;text-align:center;animation:revele 1.2s ease both}
+#porte[hidden]{display:none}
+#gate{text-align:left}
+.petit{font-size:13.5px}
+.sceau{margin:14px auto 4px;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle at 35% 30%,#f6dfae,#d99a45 55%,#7a4a1a);color:#2a1606;font-size:34px;cursor:pointer;animation:respire 2.6s ease-in-out infinite;box-shadow:0 0 40px -6px #f0a050}
+.ame.recu{background:radial-gradient(500px 260px at 50% 0%,#7a4a1a77,transparent 70%),#170e26;border-color:var(--gold)}
+.etin{position:fixed;pointer-events:none;z-index:60;width:6px;height:6px;border-radius:50%;background:#f6dfae;box-shadow:0 0 10px #f3cf86;animation:etin 1.6s ease-out forwards}
+@keyframes etin{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.signe{border:1px solid #e9bf7477;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px;background:radial-gradient(300px 140px at 50% 0%,#5a3a1840,transparent 70%),#140c22}
+.signe .t{font-family:var(--t);font-size:19px;color:var(--gold2);margin:0}
+.signe .x{margin:0;color:#e8dccb;font-size:14.5px;line-height:1.55}
+.signe textarea{font:15px/1.45 var(--b);color:var(--ink);background:#0d0816;border:1px solid var(--line);border-radius:12px;padding:11px;min-height:70px;width:100%}
+.signe .valide{font-family:var(--t);font-size:18px;color:var(--gold);text-align:center;margin:4px 0 0;animation:apparait 1.6s ease both}
+.pouvoirs{margin-top:50px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0}
+.pv{padding:30px 10px;position:relative;width:100%}
+.pv+.pv::before{content:"";position:absolute;top:-8px;left:50%;height:16px;border-left:1px solid #e9bf7466}
+.pv .nv{display:inline-block;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--fire);font-weight:700;border:1px solid #f08a3c66;border-radius:999px;padding:4px 12px;background:#f08a3c14}
+.pv p{font-family:var(--t);font-size:clamp(30px,8.6vw,40px);line-height:1.1;color:#fff4df;margin:14px 0 8px;text-shadow:0 0 30px #f08a3c66}
+.pv small{display:block;color:#e2d3bd;font-size:16px;font-style:italic;font-family:Georgia,serif}
+.pv.fin5 p{color:var(--gold2);font-size:clamp(34px,10vw,46px);text-shadow:0 0 40px #f3cf86aa}
+.pv.fin5 .nv{color:#2a1606;background:linear-gradient(135deg,#f3cf86,#d99a45);border-color:transparent}
+.pv.cache{opacity:0;transform:translateY(20px) scale(.96);filter:blur(8px)}
+.pv{transition:opacity 1.1s ease,transform 1.1s ease,filter 1.1s ease}
+.pv.on .nv{animation:debloque 1.4s ease}
+@keyframes debloque{0%{box-shadow:0 0 0 0 #f08a3c00}40%{box-shadow:0 0 30px 6px #f08a3caa}100%{box-shadow:0 0 0 0 #f08a3c00}}
+.p0{font-family:Georgia,serif;font-style:italic;font-size:18px;line-height:1.6;color:#e2d3bd;margin:22px 0 0}
+.assez{display:inline-block;margin-top:8px;font-style:normal;font-family:var(--t);font-size:30px;color:var(--fire);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 24px #f08a3c88}
+.p1{margin-top:34px!important}
+.vis{text-align:center;margin:44px 0 0;display:flex;flex-direction:column;gap:14px}
+.vis p{margin:0;font-family:var(--t);font-size:24px;line-height:1.3;color:#fff4df}
+.vis p.g{font-size:38px;color:var(--gold2);text-shadow:0 0 30px #f08a3c66;margin-top:-6px}
+.vis p.m{font-family:var(--b);font-size:15.5px;line-height:1.6;color:#e2d3bd;max-width:34ch;margin:4px auto}
+[hidden]{display:none!important}
+.cta{display:flex;flex-direction:column;align-items:center;gap:8px;margin:30px 0 6px;text-align:center}
+.cta small{color:var(--muted);font-size:13px}
+.hbuy{color:#f3e6cf;font-size:13.5px;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 8px #000;margin-top:4px}
+.hero .sous{letter-spacing:.16em;white-space:nowrap;font-size:13px}
+.bonus{border:1px solid #e9bf7455;border-radius:16px;padding:14px 16px;background:#e9bf740d;display:flex;flex-direction:column;gap:8px;text-align:left}
+.bonus .k{text-align:center;margin:0}
+.bonus p{margin:0;font-size:14.5px;line-height:1.5;color:#e8dccb}
+.bonus b{color:var(--gold2);font-weight:600}
+</style>
+</head>
+<body>
+<audio id="aAmb" src="/portail/s/epique.mp3" loop preload="auto"></audio>
+<audio id="aDoor" src="/portail/s/door.mp3" preload="auto"></audio>
+<audio id="aRew" src="/portail/s/reward.mp3" preload="auto"></audio>
+<button class="son" id="son" type="button" aria-label="Musique">🔊</button>
+<header class="hero" id="hero">
+ <video class="hv" id="hv" src="hero.mp4" poster="hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+ <div class="hgrad"></div>
+ <div class="hin">
+  <p class="k">Les voyages intérieurs d'Alessa</p>
+  <h1 class="ht">Reprends<br>le pouvoir<br>sur ta vie</h1>
+  <p class="sous">UNE AVENTURE DE 3 MOIS</p>
+  <p class="hs">5 univers · 5 étapes · 1 seule héroïne : toi</p>
+  <a class="btn" href="#prologue" id="goPro">✨ Entrer dans l'aventure</a>
+  <a class="hbuy" href="https://www.lamagiedalessa.com/product-page/je-reprends-le-pouvoir-sur-ma-vie">Je rejoins l'aventure · <span class="ctaP">197 € au lieu de 573 €</span></a>
+ </div>
+ <span class="scroll" aria-hidden="true">⌄</span>
+</header>
+
+<main class="w">
+ <section id="accueil">
+  <div class="prologue" id="prologue">
+   <p class="k" style="color:var(--gold)">Prologue</p>
+   <p class="p0">Il y a des années qui se répètent.<br>Les mêmes peurs.<br>Les mêmes blessures.<br>Les mêmes histoires qu'on se raconte.</p>
+   <p class="p0">Et puis, un jour, quelque chose en toi dit :<br><span class="assez">ça suffit.</span></p>
+   <p class="p1">Ici commence<br>le premier jour<br>du reste de ta vie.</p>
+  </div>
+
+  <section class="motA">
+   <p class="k" style="color:var(--gold)">Un mot avant de partir</p>
+   <p>Pour cette nouvelle année pleine de magie, j'ai une intention : que tu reprennes ta place dans ta propre vie. Que tu te souviennes que toutes les clés sont déjà en toi, et que la magie est partout autour de nous.</p>
+   <p>Alors j'ai créé pour toi une aventure. 3 mois. Un circuit précis, étape après étape… sauf que cette fois, l'héroïne, c'est toi, et l'histoire t'appartient.</p>
+   <p>Il y aura des jours légers, et d'autres où tout bougera en toi. C'est normal : c'est que ça travaille. Ne cherche pas à bien faire. Laisse-toi traverser.</p>
+   <p class="sig">Stéphanie 🐾</p>
+  </section>
+  <div class="cta"><a class="btn" href="https://www.lamagiedalessa.com/product-page/je-reprends-le-pouvoir-sur-ma-vie">✨ Je rejoins l'aventure</a><small><span class="ctaP">197 € au lieu de 573 €</span> · jusqu'au 25 décembre</small></div>
+
+  <div class="vis">
+   <p>Ici, tu ne lis pas un programme.</p>
+   <p class="g">Tu le vis.</p>
+   <p class="m">À travers mes séries de Fiction audio immersive® et mes voyages intérieurs, tu deviens l'héroïne de ta propre transformation.</p>
+   <p>Chaque étape est une porte.<br>Un passage.<br>Une renaissance.</p>
+  </div>
+  <h2 class="titreS">La carte de ton aventure</h2>
+  <p class="jbs">Cinq univers. Un seul chemin. Le tien.</p>
+  <ol class="carte" id="carte"></ol>
+  <div class="cta"><a class="btn" href="https://www.lamagiedalessa.com/product-page/je-reprends-le-pouvoir-sur-ma-vie">✨ Je rejoins l'aventure</a><small><span class="ctaP">197 € au lieu de 573 €</span> · jusqu'au 25 décembre</small></div>
+
+  <div class="pouvoirs" id="pouvoirs">
+   <p class="k" style="color:var(--gold)">Ce qui va s'activer en toi</p>
+   <div class="pv"><span class="nv">Niveau I</span><p>Ton passé se libère.</p><small>Ce qui te retenait lâche prise.</small></div>
+   <div class="pv"><span class="nv">Niveau II</span><p>Ta force s'active.</p><small>Ton feu revient. Plus fort qu'avant.</small></div>
+   <div class="pv"><span class="nv">Niveau III</span><p>L'univers te parle.</p><small>Les signes arrivent. Et cette fois, tu les vois.</small></div>
+   <div class="pv"><span class="nv">Niveau IV</span><p>Ta réalité bouge.</p><small>Les choses changent. Les portes s'ouvrent.</small></div>
+   <div class="pv"><span class="nv">Niveau V</span><p>Tu te sens libre.</p><small>Légère. Vivante. À ta place.</small></div>
+   <div class="pv fin5"><span class="nv">Aventure accomplie</span><p>Tu reprends ton pouvoir.</p><small>Et cette fois, personne ne te le reprendra.</small></div>
+  </div>
+
+  <div class="seuil">
+   <p class="depart" id="departA"></p>
+   <section class="vente" id="vente" style="margin-top:0">
+    <img src="cover.jpg" alt="Reprends le pouvoir sur ta vie">
+    <p class="acc">Une aventure de 3 mois · 5 de mes programmes magiques ✨<br>5 étapes. Une seule mission :<br>retrouver ton propre pouvoir sur ta vie</p>
+    <div class="bonus">
+     <p class="k" style="color:var(--gold)">🎁 Inclus avec ton aventure</p>
+     <p><b>Le cercle des Gardiens</b> : notre groupe, et un live par mois avec moi.</p>
+     <p><b>Georges, ton gardien</b>, et ton univers <b>Vivant</b> : son voyage intérieur et le défi de 7 jours, qui t'attendent au bout du chemin.</p>
+    </div>
+   <p class="prix" id="prix"><s>573 €</s> &nbsp;<strong>197 €</strong><br><small>jusqu'au 25 décembre</small></p>
+    <a class="btn grand" href="https://www.lamagiedalessa.com/product-page/je-reprends-le-pouvoir-sur-ma-vie">✨ Je rejoins l'aventure</a>
+    <p class="off">5 univers · accès à vie · pour toi, ou à offrir 🎁<br>Départ collectif le 15 décembre</p>
+   </section>
+   <a class="lien" id="dejaCle" href="/parcours/">🗝️ J'ai déjà ma clé : j'entre dans mon parcours</a>
+  </div>
+ </section>
+
+</main>
+
+<script>
+const GROUPE="https://chat.whatsapp.com/BH7hPGgDdXzCAqscVGZWLl"; // lien du groupe WhatsApp des Gardiens
+const DEPART=new Date(2026,11,15);
+const PACK="parcours";
+const MESSAGES=[
+"Je n'ai plus besoin de me battre pour exister. Je reviens à moi.",
+"Je libère ce qui se répète. Ce n'était pas à moi de le porter.",
+"Mon feu ne s'est jamais éteint. Je le laisse brûler.",
+"Je ne suis pas en retard sur ma vie. J'arrive exactement au bon moment.",
+"Tout ce que je cherche est déjà en moi.",
+"Je n'attends plus la permission de vivre ce que mon âme veut vivre.",
+"Ma douceur est une force. J'avance doucement, mais j'avance.",
+"Ce qui s'arrête fait de la place à ce qui commence. Je n'ai pas peur du vide.",
+"Je suis le héros de mon histoire. J'écris ma prochaine page.",
+"J'écoute mon intuition. Elle ne m'a jamais menti.",
+"Je suis plus vaste que mes blessures.",
+"Je rouvre les yeux sur la magie. Elle n'a jamais quitté ma vie.",
+"Ce que je sème en moi aujourd'hui, je le récolterai toute l'année.",
+"Mon cœur sait déjà. Je lui laisse la parole.",
+"Je n'ai rien à prouver. J'ai tout à vivre.",
+"Le pouvoir que je cherchais, je l'ai toujours eu. Aujourd'hui, je le reprends.",
+"Chaque fois que je reviens à moi, le monde autour de moi change.",
+"Mon âme m'a menée jusqu'ici. Je lui fais confiance.",
+"Je renais. Pas plus tard : maintenant.",
+"Je suis reliée à tout ce qui vit. Je ne suis jamais seule.",
+"Je brille, même si ma lumière dérange.",
+"Ce que j'ai traversé m'a préparée à ce qui m'attend.",
+"Cette année, je ne la subis pas. Je la crée.",
+"Je m'autorise à recevoir tout ce qui est fait pour moi."
+];
+const AVIS="https://vivant.gardiendelaterre.com/forms/OJ65qQmDTE";
+const R=['I','II','III','IV','V'];
+const INTRO={"karma-serie": ["Avant d'entrer : ta phase de guérison", "Avant de dérouler la série, on commence par une phase de guérison. Ton karma, la purification, les liens, le passé : on nettoie. C'est la première étape pour démarrer. Plonge-toi dans cette aventure immersive : tu es le héros. Laisse ton inconscient faire le travail, et laisse chacune de tes cellules se reprogrammer.", ["Je prends un moment rien qu'à moi, au casque", "J'accepte de regarder ce qui se répète dans ma vie", "Je suis prête à laisser partir ce qui n'est pas à moi"], "✓ Libération terminée"], "lilith": ["Avant d'entrer : ton feu", "Ton passé est libéré, il y a de la place. Maintenant, on rallume ton feu : ton souffle de vie, ton pouvoir de création. Laisse Lilith te traverser, sans retenue. Ton corps sait déjà.", ["Je m'autorise à ressentir pleinement", "Je laisse tomber le besoin de plaire", "Je suis prête à reprendre mon pouvoir"], "✓ Mon feu est rallumé"], "l-appel-des-gardiens": ["Avant d'entrer : ton appel", "Ton feu est rallumé. Maintenant, tu te souviens de qui tu es, et de pourquoi ton âme est là. Trente jours pour retrouver le sens. Laisse-toi guider, un jour après l'autre.", ["Je rejoins le cercle des Gardiens", "Je choisis mon moment de la journée", "J'avance à mon rythme, sans culpabilité"], "✓ Je me suis souvenue de qui je suis"], "miracle": ["Avant d'entrer : ta magie", "Tu sais qui tu es. Il est temps de réveiller la magie. Vingt-huit jours pour ouvrir les yeux sur les miracles déjà là, et en laisser entrer de nouveaux.", ["J'ouvre un carnet pour noter mes miracles", "Je m'autorise à recevoir", "Je suis prête à voir la magie partout"], "✓ La magie est réactivée"], "ecrire-ton-futur": ["Avant d'entrer : ta plume", "Tu as fait de la place, rallumé ton feu, retrouvé ton sens, réveillé la magie. Maintenant, tu prends la plume. Ta vie t'appartient : écris-la.", ["Je prends un carnet rien qu'à moi", "Je m'autorise à rêver grand", "Je suis prête à écrire ma vie"], "✓ Mon futur est écrit"]};
+const DEFI={
+"karma-serie":["Ton défi de libération","Avant de clore cette étape, libère et dis au revoir à 3 choses concrètes dans ta vie : un objet, une habitude, une relation, une croyance… Ce que tu laisses partir pour de vrai.",["Ce que je libère","Ce que je libère","Ce que je libère"]],
+"lilith":["Ton défi de feu","Ose révéler 3 facettes de toi que tu cachais : une envie, un talent, une vérité, une part de ta féminité… Et montre-les, pour de vrai.",["La facette que j'ai osé révéler","La facette que j'ai osé révéler","La facette que j'ai osé révéler"]],
+"l-appel-des-gardiens":["Ton défi de gardienne","Pose 3 actes concrets alignés avec ce que ton âme est venue faire : un geste pour le vivant, un choix fidèle à tes valeurs, un pas vers ta place.",["L'acte que j'ai posé","L'acte que j'ai posé","L'acte que j'ai posé"]],
+"miracle":["Ton défi de magie","Repère et accueille 3 miracles dans ta vie : une synchronicité, une rencontre, un cadeau inattendu… Écris-les ici pour ne jamais les oublier.",["Le miracle que j'ai vécu","Le miracle que j'ai vécu","Le miracle que j'ai vécu"]],
+"ecrire-ton-futur":["Ton défi de création","Pose 3 actions concrètes vers le futur que tu as écrit. Pas des intentions : des actes, faits, réels.",["L'action que j'ai posée","L'action que j'ai posée","L'action que j'ai posée"]]
+};
+const SIGNE={
+"karma-serie":["Ton signe de libération","Dans les jours qui viennent, la vie va te montrer que tu as fait de la place : un nœud qui se dénoue, un message inattendu, une plume sur ton chemin, un rêve… Garde les yeux ouverts. Quand ton signe arrive, note-le ici : ton étape sera validée par l'univers."],
+"lilith":["Ton signe de feu","Cette semaine, observe comment le monde te regarde maintenant que ton feu est rallumé : un regard, un compliment, une audace qui passe toute seule, une flamme qui revient souvent… Quand ton signe arrive, note-le ici."],
+"l-appel-des-gardiens":["Ton signe de gardienne","Le vivant va te faire signe : un animal qui croise ta route, un arbre qui t'arrête, une rencontre qui te rappelle pourquoi tu es là… Quand ton signe arrive, note-le ici."],
+"miracle":["Ton signe de magie","Ton signe, cette fois, c'est un miracle de plus. Petit ou immense. Une synchronicité, un chiffre qui revient, un cadeau que tu n'attendais pas… Quand il arrive, note-le ici."],
+"ecrire-ton-futur":["Ton signe de création","Ce que tu as écrit commence déjà à bouger. Guette le premier signe que ton futur est en route : une porte qui s'ouvre, un oui, un premier pas qui se pose tout seul… Quand ton signe arrive, note-le ici."]
+};
+const E=[
+ {slug:"karma-serie",nom:"Karma, la série",titre:"Je libère mon passé",quand:"15 → 21 déc.",duree:"7 jours",
+  msg:"On commence par faire de la place. Pendant 7 jours, tu regardes en face ce qui se répète dans ta vie, et tu le laisses partir. Un épisode par jour, au casque, dans un moment rien qu'à toi. La libération se termine le 21 décembre, au solstice.",
+  q:"Qu'est-ce que tu as laissé partir ?"},
+ {slug:"lilith",nom:"Lilith",titre:"Je rallume mon feu",quand:"De Noël au Nouvel An",duree:"7 jours",
+  msg:"Tu es prête à reprendre ton feu ? Lilith, c'est le souffle de vie, le vrai pouvoir de création qui est en toi. Sept épisodes pour te souvenir de qui tu es, et entrer dans la nouvelle année debout.",
+  q:"Qu'est-ce qui s'est rallumé en toi ?"},
+ {slug:"l-appel-des-gardiens",nom:"L'Appel des Gardiens",titre:"Je me souviens de qui je suis",quand:"Janvier",duree:"30 jours",
+  msg:"Trente jours pour te souvenir de qui tu es, et de pourquoi ton âme est là. Le sens de ta vie, tu vas le retrouver. Avant de commencer, rejoins le cercle des Gardiens : c'est là que je te donne rendez-vous chaque mois, en live. Et si tu ne peux pas suivre tous les jours, ce n'est pas grave, tu avances à ton rythme.",
+  q:"Qu'as-tu retrouvé de toi ?",groupe:true},
+ {slug:"miracle",nom:"Miracle",titre:"Je réactive la magie",quand:"Février",duree:"28 jours",
+  msg:"C'est le mois de la magie qui commence. Vingt-huit jours pour voir les miracles qui sont déjà là, et en laisser entrer de nouveaux dans ta vie.",
+  q:"Quel miracle as-tu remarqué ?"},
+ {slug:"ecrire-ton-futur",nom:"Écrire ton futur",titre:"J'écris mon futur",quand:"Mars",duree:"21 jours",
+  msg:"Tu as fait de la place, rallumé ton feu, planté tes graines, réveillé la magie. Maintenant, tu prends la plume. Vingt et un jours pour écrire la vie que ton âme veut vivre.",
+  q:"Quelle est la première phrase de ton futur ?"}
+];
+const $=id=>document.getElementById(id);
+const lg=k=>{try{return localStorage.getItem(k)}catch(_){return null}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+const APERCU=location.hostname!=="univers.lamagiedalessa.com";
+const BASE=APERCU?"https://univers.lamagiedalessa.com/":"/";
+const IMG=s=>APERCU?"img/"+s+".jpg":"/"+s+"/cover.jpg";
+let st={};try{st=JSON.parse(lg("parcours2027")||"{}")}catch(_){}
+const save=()=>ls("parcours2027",JSON.stringify(st));
+
+function rendre(){
+ const box=$("etapes");box.textContent="";
+ const n=E.filter((e,i)=>st[i]&&st[i].fait).length;
+ const cur=E.findIndex((e,i)=>!(st[i]&&st[i].fait));
+ $("prog").innerHTML=E.map((e,i)=>'<i class="'+(i<n?"f":i===cur?"c":"")+'"></i>').join("");
+ $("progt").textContent=n===E.length?"Ton journal de bord est complet":"Étape "+R[cur]+" sur V · "+E[cur].titre;
+ const j=Math.ceil((DEPART-new Date())/864e5);
+ $("depart").textContent=j>0?"✨ Départ collectif dans "+j+(j>1?" jours":" jour")+", le 15 décembre. Tu peux déjà commencer.":"";
+ E.forEach((e,i)=>{
+  const s=st[i]||{},fait=!!s.fait,ouvert=i===0||(st[i-1]&&st[i-1].fait)||s.ouvert;
+  const c=document.createElement("article");
+  c.className="et"+(fait?" fait":"")+(!fait&&!ouvert?" lock":"")+(i===cur?" cur":"");
+  c.innerHTML='<div class="img" style="background-image:url('+IMG(e.slug)+')"></div><span class="num">'+(fait?"✓":R[i])+'</span><span class="quand">'+e.quand+'</span>'+
+   '<div class="corps"><p class="nom">'+e.nom+' · '+e.duree+'</p><h2>'+e.titre+'</h2>'+
+   '<p class="verrouille">S\'ouvre quand tu as terminé l\'étape '+i+'. <button class="lien" data-o="'+i+'">L\'ouvrir quand même</button></p>'+
+   '<p class="msg"></p><div class="act"></div></div>';
+  c.querySelector(".msg").textContent=e.msg;
+  const mys=!fait&&(!ouvert||!s.vu);
+  if(mys){c.classList.add("mys");c.querySelector(".img").style.backgroundImage="url(v/"+e.slug+".jpg)";const m=document.createElement("div");m.className="myst";
+   m.innerHTML='<p class="k">✦ Étape '+R[i]+' · '+e.quand+'</p><h2></h2>'+(ouvert?'<span class="cta">✨ Touche pour découvrir ton univers</span>':'<span class="cta off">🔒 S\'ouvre quand l\'étape '+R[i-1]+' est terminée</span><button class="lien" data-o="'+i+'">L\'ouvrir quand même</button>');
+   m.querySelector("h2").textContent=e.titre;c.appendChild(m);
+   if(ouvert){c.tabIndex=0;c.setAttribute("role","button");c.onclick=()=>{if(c.classList.contains("dissout"))return;son("aDoor");c.classList.add("dissout");setTimeout(()=>{st[i]=Object.assign(st[i]||{},{vu:true});save();rendre();const el=document.querySelectorAll(".et")[i];if(el){el.classList.add("revele");el.scrollIntoView({behavior:"smooth",block:"start"})}},1300)}}
+  }
+  const act=c.querySelector(".act");
+  if(e.groupe){const g=document.createElement("a");g.className="btn ghost";g.textContent="Rejoindre le cercle des Gardiens";if(GROUPE){g.href=GROUPE;g.target="_blank";g.rel="noopener"}else{g.href="#";g.onclick=ev=>{ev.preventDefault();alertDoux(g)}}act.appendChild(g)}
+  const a=document.createElement("a");a.className="btn";a.href=BASE+e.slug+"/";if(APERCU){a.target="_blank";a.rel="noopener"}a.textContent="Entrer dans "+e.nom;act.appendChild(a);
+  const IN=INTRO[e.slug];
+  if(IN&&!fait&&ouvert){
+   const pr=(s.prep||[]).slice();const tout=()=>IN[2].every((_,k)=>pr[k]);
+   const box2=document.createElement("div");box2.className="intro";
+   const t=document.createElement("p");t.className="t";t.textContent="✦ "+IN[0];box2.appendChild(t);
+   const x=document.createElement("p");x.className="x";x.textContent=IN[1];box2.appendChild(x);
+   IN[2].forEach((lib,k)=>{const l=document.createElement("label");const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!pr[k];
+    cb.onchange=()=>{pr[k]=cb.checked;st[i]=Object.assign(st[i]||{},{prep:pr});save();maj()};l.appendChild(cb);l.appendChild(document.createTextNode(lib));box2.appendChild(l)});
+   const ok=document.createElement("p");ok.className="ok";box2.appendChild(ok);
+   const maj=()=>{const t2=tout();a.classList.toggle("off",!t2);ok.textContent=t2?"Tu es prête. Ton univers t'attend ✨":"Coche les trois pour ouvrir ton univers"};maj();
+   act.parentNode.insertBefore(box2,act);
+  }
+  const corps=c.querySelector(".corps");
+  if(fait){
+   const b=document.createElement("p");b.innerHTML='<span class="badge">'+(INTRO[e.slug]?INTRO[e.slug][3]:"Étape faite")+'</span> '+"★".repeat(s.note||0);corps.appendChild(b);
+   if(s.defi&&s.defi.some(v=>v&&v.trim())&&DEFI[e.slug]){const ul=document.createElement("ul");ul.className="defis";s.defi.filter(v=>v&&v.trim()).forEach(v=>{const li=document.createElement("li");li.textContent=v;ul.appendChild(li)});const h=document.createElement("p");h.style.cssText="margin:6px 0 2px;color:var(--gold2);font-size:14px";h.textContent="🎯 "+DEFI[e.slug][0]+" · relevé";corps.appendChild(h);corps.appendChild(ul)}
+      if(s.mot){const m=document.createElement("p");m.className="lu";const d=s.le?new Date(s.le).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):"";m.innerHTML='<span class="jd">📜 Mon journal'+(d?" · "+d:"")+'</span>';m.appendChild(document.createTextNode(s.mot));corps.appendChild(m)}
+   const SG=SIGNE[e.slug];
+   if(SG){const sg=document.createElement("div");sg.className="signe";
+    const st1=document.createElement("p");st1.className="t";st1.textContent="🪶 "+SG[0];sg.appendChild(st1);
+    if(s.signeOk){const v=document.createElement("p");v.className="lu";v.innerHTML='<span class="jd">Mon signe'+(s.signeLe?" · "+new Date(s.signeLe).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):"")+'</span>';v.appendChild(document.createTextNode(s.signe||""));sg.appendChild(v);const ok=document.createElement("p");ok.className="valide";ok.textContent="✦ Validé par l'univers ✦";sg.appendChild(ok)}
+    else{const sx=document.createElement("p");sx.className="x";sx.textContent=SG[1];sg.appendChild(sx);
+     const ta=document.createElement("textarea");ta.placeholder="Le signe que j'ai reçu…";ta.value=s.signe||"";sg.appendChild(ta);
+     const sb2=document.createElement("button");sb2.type="button";sb2.className="btn";sb2.textContent="J'ai reçu mon signe";
+     const maj2=()=>sb2.classList.toggle("off",!ta.value.trim());ta.oninput=()=>{st[i].signe=ta.value;save();maj2()};maj2();
+     sb2.onclick=()=>{st[i]=Object.assign(st[i]||{},{signe:ta.value.trim(),signeOk:true,signeLe:new Date().toISOString()});save();son("aRew");etincelles(sb2);setTimeout(rendre,700)};
+     const w2=document.createElement("div");w2.appendChild(sb2);sg.appendChild(w2)}
+    corps.appendChild(sg)}
+   const ev=document.createElement("p");ev.className="envoi";const eb=document.createElement("a");eb.className="btn ghost";eb.href="#";eb.textContent="💌 Envoyer mon ressenti à Stéphanie";
+   eb.onclick=async x=>{x.preventDefault();try{await navigator.clipboard.writeText(s.mot||"")}catch(_){}const m=lg("parcours_email")||"";window.open(AVIS+(m?"?email="+encodeURIComponent(m):""),"_blank","noopener");eb.textContent="✓ Ton texte est copié : colle-le dans le formulaire"};
+   ev.appendChild(eb);corps.appendChild(ev);
+   const r=document.createElement("button");r.className="lien";r.textContent="Modifier ma note";r.onclick=()=>{st[i].fait=false;save();rendre()};corps.appendChild(r);
+  }else if(ouvert){
+   const t=document.createElement("button");t.className="btn ghost";t.type="button";t.textContent=INTRO[e.slug]?INTRO[e.slug][3].replace("✓ ",""):"J'ai terminé cette étape";
+   const D=DEFI[e.slug];
+   if(D){const df=(s.defi||["","",""]).slice();const db=document.createElement("div");db.className="defi";
+    const dt=document.createElement("p");dt.className="t";dt.textContent="🎯 "+D[0];db.appendChild(dt);
+    const dx=document.createElement("p");dx.className="x";dx.textContent=D[1];db.appendChild(dx);
+    const dok=document.createElement("p");dok.className="ok";
+    const majD=()=>{const plein=df.every(v=>v.trim());t.classList.toggle("off",!plein);dok.textContent=plein?"Défi relevé 🔥 Tu peux clore cette étape.":"Relève ton défi pour clore cette étape"};
+    D[2].forEach((ph,k)=>{const inp=document.createElement("input");inp.type="text";inp.placeholder=(k+1)+". "+ph;inp.value=df[k]||"";inp.oninput=()=>{df[k]=inp.value;st[i]=Object.assign(st[i]||{},{defi:df});save();majD()};db.appendChild(inp)});
+    db.appendChild(dok);majD();act.parentNode.insertBefore(db,act.nextSibling);
+    const wrap=document.createElement("div");wrap.className="act";wrap.appendChild(t);db.after(wrap);
+   }else act.appendChild(t);
+   const f=document.createElement("div");f.className="note";f.hidden=true;
+   f.innerHTML='<label>Comment tu te sens, à la fin de cette étape ?</label><div class="stars">'+[1,2,3,4,5].map(k=>'<button type="button" data-k="'+k+'" aria-label="'+k+' sur 5">★</button>').join("")+'</div><label>'+e.q+'</label><textarea placeholder="Quelques mots, pour toi…"></textarea><button class="btn" type="button">Garder et continuer</button>';
+   let note=s.note||0;const sb=f.querySelectorAll(".stars button");const pn=()=>sb.forEach(x=>x.classList.toggle("on",+x.dataset.k<=note));pn();
+   sb.forEach(x=>x.onclick=()=>{note=+x.dataset.k;pn()});
+   f.querySelector("textarea").value=s.mot||"";
+   t.onclick=()=>{f.hidden=!f.hidden;if(!f.hidden)f.querySelector("textarea").focus()};
+   f.querySelector(".btn").onclick=()=>{st[i]=Object.assign(st[i]||{},{fait:true,vu:true,le:new Date().toISOString(),note,mot:f.querySelector("textarea").value.trim()});save();son("aRew");rendre();const nx=document.querySelectorAll(".et")[i+1];if(nx)setTimeout(()=>nx.scrollIntoView({behavior:"smooth",block:"start"}),120)};
+   corps.appendChild(f);
+  }
+  if(i){const t=document.createElement("div");t.className="trace"+(st[i-1]&&st[i-1].fait?" on":"");t.innerHTML="<i>✦</i>";box.appendChild(t)}
+  box.appendChild(c);
+ });
+ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const i=+b.dataset.o;st[i]=Object.assign(st[i]||{},{ouvert:true});save();rendre()});
+ $("fin").classList.toggle("on",n===E.length);
+ $("cadeau").classList.toggle("on",n===E.length);
+}
+function alertDoux(el){el.textContent="Le lien du groupe arrive très bientôt";setTimeout(()=>el.textContent="Rejoindre le cercle des Gardiens",2500)}
+
+let muet=lg("parcours_muet")==="1";
+function son(id){if(muet)return;try{const a=$(id);a.currentTime=0;a.volume=.8;a.play().catch(()=>{})}catch(_){}}
+function ambiance(){const a=$("aAmb");$("son").textContent=muet?"🔇":"🔊";if(muet){a.pause();return}a.volume=.45;a.play().catch(()=>{})}
+$("son").onclick=ev=>{ev.stopPropagation();muet=!muet;ls("parcours_muet",muet?"1":"0");ambiance()};
+addEventListener("pointerdown",function d(){removeEventListener("pointerdown",d);ambiance()},{once:true});
+function ame(){
+ const box=$("ameIn");let m=lg("parcours_message");
+ const montre=(anim)=>{$("ame").classList.add("recu");box.innerHTML='<p class="k" style="color:var(--gold)">Mon mantra de renaissance</p><p class="msgAme"></p><small>Ton âme te l\'a confié pour tout ce voyage. Redis-le chaque matin.</small>';const p=box.querySelector(".msgAme");p.textContent="«\u00a0"+m+"\u00a0»";if(!anim)p.style.animation="none"};
+ if(m){montre(false);return}
+ $("ameBtn").onclick=ev=>{const b=ev.currentTarget;son("aRew");etincelles(b,40);b.style.transition="transform .9s ease,opacity .9s ease";b.style.transform="scale(1.6) rotate(90deg)";b.style.opacity="0";
+  setTimeout(()=>{m=MESSAGES[Math.floor(Math.random()*MESSAGES.length)];ls("parcours_message",m);montre(true)},900)};
+}
+function etincelles(el,n){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(let k=0;k<(n||26);k++){const d=document.createElement("i");d.className="etin";const an=Math.random()*6.283,dist=60+Math.random()*140;d.style.left=cx+"px";d.style.top=cy+"px";d.style.setProperty("--x",Math.cos(an)*dist+"px");d.style.setProperty("--y",Math.sin(an)*dist+"px");d.style.animationDelay=(Math.random()*.25)+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}}
+function ouvrir(anim){ame();$("hero").hidden=true;$("accueil").hidden=true;$("porte").hidden=true;$("app").classList.add("on");if(!Object.keys(st).length)$("avant").open=true;rendre();scrollTo(0,0)}
+function entree(){$("app").classList.remove("on");$("porte").hidden=true;$("hero").hidden=false;$("accueil").hidden=false;scrollTo(0,0)}
+function porte(){son("aDoor");$("hero").hidden=true;$("accueil").hidden=true;$("porte").hidden=false;scrollTo(0,0)}
+
+(function(){const c=$("carte");if(!c)return;E.forEach((e,i)=>{if(i){const t=document.createElement("div");t.className="tr";c.appendChild(t)}const li=document.createElement("li");li.style.backgroundImage="url(v/"+e.slug+".jpg)";li.innerHTML='<div><p class="n">Étape '+R[i]+' · '+e.nom+'</p><p class="ti"></p><p class="qd">'+e.quand+' · '+e.duree+'</p></div>';li.querySelector(".ti").textContent=e.titre;c.appendChild(li)});
+ if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("vu");io.unobserve(x.target)}}),{threshold:.3});c.querySelectorAll("li").forEach(li=>{li.style.opacity=0;io.observe(li)})}
+ if("IntersectionObserver" in window){const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.remove("cache");x.target.classList.add("on");io2.unobserve(x.target)}}),{threshold:.5});document.querySelectorAll(".pv").forEach(pv=>{pv.classList.add("cache");io2.observe(pv)})}
+ const j=Math.ceil((DEPART-new Date())/864e5);if($("departA"))$("departA").textContent=j>0?"✨ Départ collectif dans "+j+(j>1?" jours":" jour")+", le 15 décembre":"";
+})();
+
+if(new Date()>new Date("2026-12-26T00:00:00")){if($("prix"))$("prix").innerHTML="<s>573 €</s> &nbsp;<strong>297 €</strong>";document.querySelectorAll(".ctaP").forEach(e=>e.textContent="297 € au lieu de 573 €")}
+// Verrou : un seul e-mail ouvre les cinq univers sur ce téléphone
+(function(){
+ const API="https://verrou.magie-alessa.workers.dev",DV="alessa_appareil";
+ let dev=lg(DV);if(!dev){dev=crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now();ls(DV,dev)}
+ return;
+ $("gate").onsubmit=async ev=>{ev.preventDefault();if(APERCU){ouvrir();return}const b=$("ok"),er=$("err"),email=$("mail").value.trim();er.textContent="";b.disabled=true;b.textContent="Un instant…";
+  try{
+   const act=async p=>(await fetch(API+"/activer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,produit:p,appareil:dev,tactile:navigator.maxTouchPoints>1})})).json();
+   const pass={};let refus=null;
+   for(const e of E){try{const x=await act(e.slug);if(x.ok)pass[e.slug]=x.pass;else refus=refus||x.raison}catch(_){}}
+   const r=Object.keys(pass).length===E.length?{ok:true}:{ok:false,raison:refus};
+   if(r.ok){for(const k in pass)ls("pass_"+k,pass[k]);ls("pass_"+PACK,"1");ls("parcours_email",email);ouvrir()}
+   else if(r.raison==="appareils")er.textContent="Ton voyage est déjà ouvert sur deux appareils. Si tu as changé de téléphone ou d'ordinateur, réponds au mail de ta commande : on te remet l'accès.";
+   else if(Object.keys(pass).length>0){
+    for(const k in pass)ls("pass_"+k,pass[k]);
+    const U={"karma-serie":"https://www.lamagiedalessa.com/product-page/karma","lilith":"https://www.lamagiedalessa.com/product-page/lilith","l-appel-des-gardiens":"https://www.lamagiedalessa.com/product-page/30-jours-pour-retrouver-le-sens-de-ta-vie","miracle":"https://www.lamagiedalessa.com/product-page/miracle","ecrire-ton-futur":"https://www.lamagiedalessa.com/product-page/ecriretonfutur"};
+    const manque=E.filter(e=>!pass[e.slug]);
+    er.innerHTML="";const p1=document.createElement("p");p1.style.cssText="margin:0 0 8px;color:var(--gold2)";
+    p1.textContent="Tu as déjà "+Object.keys(pass).length+" coffret"+(Object.keys(pass).length>1?"s":"")+" du parcours sur 5 ✨ Il te manque :";er.appendChild(p1);
+    for(const e of manque){const a=document.createElement("a");a.href=U[e.slug];a.target="_blank";a.rel="noopener";a.textContent="► "+e.nom;a.style.cssText="display:block;margin:4px 0;color:var(--gold)";er.appendChild(a)}
+    const p2=document.createElement("p");p2.style.cssText="margin:8px 0 0;color:var(--muted)";
+    if(manque.length>=4){
+     p2.textContent="Tu peux compléter ton chemin avec le code NOEL2026 (−50 % jusqu'au 25 décembre), ou prendre l'aventure complète. Dans les deux cas, utilise ce même e-mail : ton parcours s'ouvrira tout seul.";er.appendChild(p2);
+     const bb=document.createElement("a");bb.className="btn";bb.style.marginTop="10px";bb.href="https://www.lamagiedalessa.com/product-page/je-reprends-le-pouvoir-sur-ma-vie";bb.target="_blank";bb.rel="noopener";bb.textContent="Je rejoins l'aventure";er.appendChild(bb);
+    }else{
+     p2.textContent="Complète ton chemin avec le code NOEL2026 (−50 % jusqu'au 25 décembre), avec ce même e-mail. Reviens ensuite ici : ton parcours s'ouvrira tout seul.";er.appendChild(p2);
+    }
+   }
+   else er.textContent="Cet e-mail n'apparaît pas parmi les commandes du parcours. Vérifie l'orthographe, ou essaie l'autre e-mail que tu utilises. Sinon, réponds au mail de ta commande.";
+  }catch(_){er.textContent="Pas de réseau pour l'instant. Réessaie dans un moment."}
+  b.disabled=false;b.textContent="J'entre dans mon voyage"};
+})();
+
+// Garder le voyage sur l'écran d'accueil
+(function(){
+ if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true){$("instLi").remove();return}
+ const ua=navigator.userAgent,box=$("inst"),ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+ const autre=/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram|WhatsApp|GSA\//.test(ua);
+ if(ios&&!autre)box.textContent="Dans Safari, touche Partager (le carré avec la flèche), puis « Sur l'écran d'accueil ». Tes cinq univers s'ouvrent depuis cette seule icône.";
+ else if(ios)box.textContent="Ouvre cette page dans Safari, puis Partager → « Sur l'écran d'accueil ».";
+ else if(android)box.textContent="Dans Chrome, touche ⋮ puis « Ajouter à l'écran d'accueil ».";
+ else box.textContent="Ajoute cette page à tes favoris.";
+})();
+</script>
+<script>(function(){try{if(!localStorage.getItem("pass_parcours"))return}catch(_){return}var a=document.createElement("a");a.href="/parcours/";a.id="monP";a.textContent="🗝️ Ouvrir mon parcours";a.style.cssText="position:fixed;z-index:9999;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:linear-gradient(135deg,#f3cf86,#d99a45);color:#2a1606;font:700 15px -apple-system,BlinkMacSystemFont,Arial,sans-serif;text-decoration:none;box-shadow:0 6px 24px -6px #000;white-space:nowrap";document.body.appendChild(a)})();</script>
+</body>
+</html>
