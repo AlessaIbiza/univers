@@ -309,6 +309,7 @@ h1{font-size:clamp(30px,8.4vw,44px);color:var(--gold2);text-align:center;margin-
 </main>
 
 <script>
+(function(){try{if(/[?&]reset=1/.test(location.search)){["pass_parcours","parcours_email","parcours2027","parcours_message"].forEach(function(k){localStorage.removeItem(k)});history.replaceState(null,"",location.pathname)}}catch(_){}})();
 const GROUPE="https://chat.whatsapp.com/BH7hPGgDdXzCAqscVGZWLl"; // lien du groupe WhatsApp des Gardiens
 const DEPART=new Date(2026,11,15);
 const PACK="parcours";
