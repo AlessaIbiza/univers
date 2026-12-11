@@ -219,7 +219,7 @@ CATS.forEach(([k,l])=>{const b=document.createElement("button");b.type="button";
  b.onclick=()=>{cur=k;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));apply()};$("chips").appendChild(b)});
 DATA.forEach((d,i)=>{const t=document.createElement("button");t.type="button";t.className="tile"+(BIG.has(d.s)?" big":"");t.dataset.s=d.s;t.setAttribute("aria-label",d.n);t.style.animationDelay=(i*45)+"ms";
  t.innerHTML=`<img src="c/${d.s}.jpg" alt="" loading="${i<12?"eager":"lazy"}"><div class="cap"><span></span><b></b></div>`;
- t.querySelector(".cap span").textContent=KL(d);t.querySelector(".cap b").textContent=d.n;if(d.soon){t.classList.add("soon");t.disabled=true;t.setAttribute("aria-disabled","true");t.insertAdjacentHTML("beforeend",'<em class="soonb">Bientôt</em>')}else{t.onclick=()=>{if(d.s==="parcours"){let k=null;try{k=localStorage.getItem("pass_parcours")}catch(_){}if(k){location.href="/parcours/";return}}innerWidth<700?openInline(d,t):openU(d,t)}}$("mosaic").appendChild(t)});
+ t.querySelector(".cap span").textContent=KL(d);t.querySelector(".cap b").textContent=d.n;if(d.soon){t.classList.add("soon");t.disabled=true;t.setAttribute("aria-disabled","true");t.insertAdjacentHTML("beforeend",'<em class="soonb">Bientôt</em>')}else{t.onclick=()=>{if(d.s==="parcours"){const u="https://univers.lamagiedalessa.com/aventure/";try{window.top.location.href=u}catch(_){window.open(u,"_blank")}return}innerWidth<700?openInline(d,t):openU(d,t)}}$("mosaic").appendChild(t)});
 
 // Mobile : ordre en motif (grande + 2 petites, rangée de 3, petite + grande + petite…) pour garder des tuiles plus grandes
 const ORIG=[...document.querySelectorAll(".tile")];
