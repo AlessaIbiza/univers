@@ -444,8 +444,8 @@ function rendre(){
      sb2.onclick=()=>{st[i]=Object.assign(st[i]||{},{signe:ta.value.trim(),signeOk:true,signeLe:new Date().toISOString()});save();son("aRew");etincelles(sb2);setTimeout(rendre,700)};
      const w2=document.createElement("div");w2.appendChild(sb2);sg.appendChild(w2)}
     corps.appendChild(sg)}
-   const ev=document.createElement("p");ev.className="envoi";const eb=document.createElement("a");eb.className="btn ghost";eb.href="#";eb.textContent="💌 Envoyer mon ressenti à Stéphanie";
-   eb.onclick=async x=>{x.preventDefault();try{await navigator.clipboard.writeText(s.mot||"")}catch(_){}const m=lg("parcours_email")||"";window.open(AVIS+(m?"?email="+encodeURIComponent(m):""),"_blank","noopener");eb.textContent="✓ Ton texte est copié : colle-le dans le formulaire"};
+   const ev=document.createElement("p");ev.className="envoi";const eb=document.createElement("a");eb.className="btn ghost";eb.textContent="💌 Envoyer mon ressenti à Stéphanie";{const m=lg("parcours_email")||"";eb.href=AVIS+(m?"?email="+encodeURIComponent(m):"");}eb.target="_blank";eb.rel="noopener";
+   eb.onclick=()=>{try{navigator.clipboard.writeText(s.mot||"").catch(()=>{})}catch(_){}setTimeout(()=>{eb.textContent="✓ Ton texte est copié : colle-le dans la case « Ce que tu as vécu »"},300)};
    ev.appendChild(eb);corps.appendChild(ev);
    const r=document.createElement("button");r.className="lien";r.textContent="Modifier ma note";r.onclick=()=>{st[i].fait=false;save();rendre()};corps.appendChild(r);
   }else if(ouvert){
